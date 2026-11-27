@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness² · Building Robotic Harness by VLM Harness for Fine-Grained Manipulation</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="webpage/assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Ctext x='5' y='23' font-family='Arial' font-weight='700' font-size='19' fill='%23eef1f5'%3EH%3C/text%3E%3Ctext x='20' y='14' font-family='Arial' font-weight='700' font-size='11' fill='%23f2a81e'%3E2%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============================================================ NAV -->
+<div class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="#hero">Harness<sup>2</sup></a>
+  <div class="nav-links">
+    <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#sim-videos">Rollouts</a><a href="#tools">Localizers</a><a href="#real">Real robot</a><a href="#analysis">Analysis</a>
+  </div>
+  <a class="nav-cta" href="#film">Watch the film</a>
+</div></div>
+
+<!-- ================================================ HERO (scroll story) -->
+<section id="hero" class="hero" data-nav="dark">
+  <div class="pin">
+    <div class="hero-bg" id="hero-bg">
+      <video autoplay muted loop playsinline preload="auto" poster="webpage/assets/poster/hero.jpg" src="webpage/assets/video/hero/hero.mp4"></video>
+    </div>
+
+    <!-- layers: shown for scroll progress in [data-a, data-b). Results first, then how it works. -->
+    <div class="layer" data-a="0.06" data-b="0.2" data-k="sr">
+      <div class="stage-box">
+        <div class="panel sr" id="sr">
+          <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="mean">Mean of 8 tasks</button><button type="button" aria-pressed="false" data-v="task">Per task</button></div>
+          <div class="sr-mean">
+            <div class="srb ours"><span class="srb-n">Harness² <em>ours</em></span><span class="srb-t"><i data-v="68.6"></i></span><b>68.6</b></div>
+            <div class="srb"><span class="srb-n">Best leaderboard entry <em>per task</em></span><span class="srb-t"><i data-v="38.5"></i></span><b>38.5</b></div>
+            <div class="srb"><span class="srb-n">Pure VLA <em>π0.5</em></span><span class="srb-t"><i data-v="0.8"></i></span><b>0.8</b></div>
+            <div class="srb"><span class="srb-n">Pure VLM <em>Astra + motion tool</em></span><span class="srb-t"><i data-v="0"></i></span><b>0.0</b></div>
+            <div class="sr-foot">First-attempt success (%), all official RoboDojo layouts</div>
+          </div>
+          <div class="sr-task" id="endbars-rows" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer" data-a="0.2" data-b="0.34" data-k="real">
+      <div class="stage-box">
+        <div class="screens3">
+          <div class="screen"><span class="screen-tag">Real · <code>plug_in_charger</code> · 9/10 · 4×</span><video muted loop playsinline preload="none" data-src="webpage/assets/video/real/plug_success_01.mp4" poster="webpage/assets/poster/real_plug_success_01.jpg"></video></div>
+          <div class="screen"><span class="screen-tag">Real · <code>insert_key</code> · 9/10 · 4×</span><video muted loop playsinline preload="none" data-src="webpage/assets/video/real/key_success_01.mp4" poster="webpage/assets/poster/real_key_success_01.jpg"></video></div>
+        </div>
+        <div class="vs"><div><b>23<small>/30</small></b><span>Harness² · 0 real demos</span></div><div class="vs-x">vs</div><div class="dim"><b>7<small>/30</small></b><span>π0.5 · 100 real demos per task</span></div></div>
+      </div>
+    </div>
+
+    <div class="layer" data-a="0.34" data-b="0.47" data-k="speed">
+      <div class="stage-box">
+        <div class="panel race" id="race">
+          <div class="race-h"><span>Real robot · time per trial</span><span><i class="o"></i>Harness² <i class="d"></i>Direct VLM control (est.)</span></div>
+          <div class="rc" data-o="100" data-d="1475"><span class="rc-n"><code>plug_in_charger</code></span><span class="rc-t"><i class="o"></i><i class="d"></i></span><b>14.8×</b></div>
+          <div class="rc" data-o="137" data-d="1110"><span class="rc-n"><code>insert_key</code></span><span class="rc-t"><i class="o"></i><i class="d"></i></span><b>8.1×</b></div>
+          <div class="rc" data-o="219" data-d="3225"><span class="rc-n"><code>fill_egg_holder</code></span><span class="rc-t"><i class="o"></i><i class="d"></i></span><b>14.7×</b></div>
+          <div class="race-clock"><span id="race-clock">0:00</span> elapsed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer" data-a="0.47" data-b="0.61" data-k="auto">
+      <div class="stage-box">
+        <div class="panel auto">
+          <div class="auto-h"><span><code>insert_key</code> · built from scratch by the outer agent</span><span class="nohuman"><span class="dot"></span>0 human interventions</span></div>
+          <svg class="auto-svg" id="auto-svg" viewBox="0 0 640 290" aria-label="Success of the insert_key build versus wall-clock time"></svg>
+          <div class="auto-f">
+            <div><b id="auto-clock">0.0 h</b><span>elapsed, wall clock</span></div>
+            <div><b>4.5 h</b><span>to 90.9%</span></div>
+            <div><b>9.5 h</b><span>9 versions, 94.5%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer" data-a="0.61" data-b="0.77" data-k="build">
+      <div class="stage-box">
+        <div class="bd" id="bd">
+          <div class="bd-panel bd-outer">
+            <div class="bd-h"><b>Outer harness</b><span>Claude · builds, in simulation</span></div>
+            <button type="button" class="bd-x bd-step" data-id="decompose"><b>Decompose</b> <span class="bd-inl">into stages</span></button>
+            <button type="button" class="bd-x bd-step" data-id="allocate"><b>Allocate</b> <span class="bd-inl">a skill type per stage</span></button>
+            <button type="button" class="bd-x bd-step" data-id="rollout"><b>Roll out</b> <span class="bd-inl">the inner harness</span></button>
+            <button type="button" class="bd-x bd-step" data-id="localize"><b>Localize</b> <span class="bd-inl">the first failing stage</span></button>
+            <button type="button" class="bd-x bd-step" data-id="revise"><b>Revise</b> <span class="bd-inl">it, in code or in weights</span></button>
+            <div class="bd-row"><button type="button" class="bd-x bd-box" data-id="library"><b>Experience library</b></button><button type="button" class="bd-x bd-box" data-id="tools"><b>Build tools</b></button></div>
+          </div>
+          <div class="bd-arrow"><span>builds</span></div>
+          <div class="bd-panel bd-inner">
+            <div class="bd-h"><b>Inner harness</b><span>runs the robot · sim and real</span></div>
+            <div class="bd-row"><button type="button" class="bd-x bd-box" data-id="astra"><b>Astra</b><span>frozen VLM</span></button><button type="button" class="bd-x bd-box" data-id="router"><b>Router</b><span>stages → skills</span></button></div>
+            <div class="bd-sub">Skills in weights</div>
+            <div class="bd-row"><button type="button" class="bd-x bd-box vla" data-id="vla"><b>VLA skills</b><span>π0.5</span></button><button type="button" class="bd-x bd-box loc" data-id="loc"><b>Visual localizers</b><span>KPNet · SegNet</span></button></div>
+            <div class="bd-sub">Skills in code</div>
+            <div class="bd-row"><button type="button" class="bd-x bd-box code" data-id="scripts"><b>Scripts</b><span>compiled rules</span></button><button type="button" class="bd-x bd-box code" data-id="cards"><b>Skill cards</b><span>what the VLM reads</span></button></div>
+            <div class="bd-deploy">Frozen, then deployed from RGB + proprioception only</div>
+          </div>
+          <div class="bd-cap" id="bd-cap" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer" data-a="0.77" data-b="0.885" data-k="skills">
+      <div class="stage-box">
+        <div class="screen"><span class="screen-tag">Simulation · head | left wrist | right wrist · 1×</span>
+          <video muted loop playsinline preload="none" data-src="webpage/assets/video/sim/plug_01_opposite_left-arm_far_s0L2.mp4" poster="webpage/assets/poster/sim_plug_01_opposite_left-arm_far_s0L2.jpg"></video></div>
+        <div class="sc sc--vla"><span class="v">S1 grasp</span><span class="v">S2 carry</span><span class="v">S3 handover</span><span class="l">S4 align</span><span class="l">S5 insert</span><span class="a">S6 release</span></div>
+      </div>
+    </div>
+
+    <div class="layer" data-a="0.885" data-b="1.01" data-k="loc">
+      <div class="stage-box">
+        <div class="screen"><span class="screen-tag">KPNet + PnP · deployed tool code, every frame · 1×</span>
+          <video muted loop playsinline preload="none" data-src="webpage/assets/video/tools/plug_01_opposite_left-arm_far_s0L2_kpnet-pnp.mp4" poster="webpage/assets/poster/tools_plug_01_opposite_left-arm_far_s0L2_kpnet-pnp.jpg"></video></div>
+        <div class="sc sc--loc"><span class="v">S1 grasp</span><span class="v">S2 carry</span><span class="v">S3 handover</span><span class="l">S4 align</span><span class="l">S5 insert</span><span class="a">S6 release</span></div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="h-title" id="h-title">
+        <div class="h-pill"><span class="dot"></span>Project page</div>
+        <h1 class="wordmark" aria-label="Harness squared">Harness<b>2</b></h1>
+        <p class="tagline">Building Robotic Harness by VLM Harness<br>for Fine-Grained Manipulation</p>
+        <div class="btns">
+          <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Film</a>
+          <a class="btn" href="#results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</a>
+          <a class="btn" href="#sim-videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Simulation videos</a>
+          <a class="btn" href="#real"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z" fill="currentColor"/></svg>Real-robot trials</a>
+        </div>
+      </div>
+      <div class="realchip" id="realchip"><span class="dot"></span>Real robot · <code>plug_in_charger</code> · inner harness built in simulation</div>
+      <div class="scrollcue" id="cue">Scroll to see how it works<span></span></div>
+
+      <div class="beat" data-a="0.06" data-b="0.2"><div class="k">Simulation · eight RoboDojo tasks</div><p class="bh">68.6% success. Best on every task.</p><p>Mean first-attempt success on all official layouts, against 38.5% for the best leaderboard entry per task. A pure VLM scores 0%, a pure VLA 0.8%.</p></div>
+      <div class="beat" data-a="0.2" data-b="0.34"><div class="k">Real robot</div><p class="bh">Trained in simulation. Zero-shot on real robots.</p><p>23 of 30 real-robot trials succeed without a single real-robot demonstration; π0.5 post-trained on 100 teleoperated demonstrations per task succeeds in 7.</p></div>
+      <div class="beat" data-a="0.34" data-b="0.47"><div class="k">Deployment efficiency</div><p class="bh">≈10× faster than direct VLM control.</p><p>The VLM only decides; the skills act at the control rate. A real trial takes 100–219 s, against an estimated 18–54 min under direct VLM control.</p></div>
+      <div class="beat" data-a="0.47" data-b="0.61"><div class="k">Pure agent in the loop</div><p class="bh">No human in the loop. 90.9% in 4.5 hours.</p><p>From an empty experience library, the outer agent writes the code, trains the skills and tests every version itself, with no human intervention.</p></div>
+      <div class="beat" data-a="0.61" data-b="0.77"><div class="k">How · two-level harness</div><p class="bh">A harness that builds a harness.</p><p>In simulation, the outer harness (Claude) builds the inner harness that runs the robot. Click a block to see what builds what.</p></div>
+      <div class="beat" data-a="0.77" data-b="0.885"><div class="k">Control-limited stage → VLA skill</div><p class="bh">Skills in weights.</p><p>One π0.5 student, distilled from privileged teachers, grasps, carries and hands over the charger in closed loop at 25 Hz.</p></div>
+      <div class="beat" data-a="0.885" data-b="1.01"><div class="k">Perception-limited stage → visual localizer</div><p class="bh">See the millimeter.</p><p>KPNet + PnP on the wrist camera returns the plug-to-outlet offset with 0.5 mm median error, where generic perception is off by 2 to 7 mm. Astra aligns by the reading, then inserts.</p></div>
+
+      <nav class="rail" id="rail" aria-label="Story">
+        <a href="#hero" data-a="0" data-b="0.06">Harness²</a>
+        <a href="#hero" data-a="0.06" data-b="0.2">68.6% in simulation</a>
+        <a href="#hero" data-a="0.2" data-b="0.34">Zero-shot on real robots</a>
+        <a href="#hero" data-a="0.34" data-b="0.47">≈10× faster than a VLM</a>
+        <a href="#hero" data-a="0.47" data-b="0.61">No human: built in hours</a>
+        <a href="#hero" data-a="0.61" data-b="0.77">How: two-level harness</a>
+        <a href="#hero" data-a="0.77" data-b="0.885">VLA skills</a>
+        <a href="#hero" data-a="0.885" data-b="1.01">Millimeter localizers</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================== CONTENTS (fixed) -->
+<aside class="outline" id="outline" aria-label="Contents">
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#film" data-level="2">Video</a>
+    <a href="#abstract" data-level="2">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#failure-modes" data-level="2">Two failure modes</a>
+    <a href="#inner" data-level="2">Inner harness</a>
+    <a href="#outer" data-level="2">Outer harness</a>
+    <a href="#builds" data-level="2">Builds from scratch</a>
+    <a href="#results">Simulation results</a>
+    <a href="#per-seed" data-level="2">Per-seed results</a>
+    <a href="#pack-random" data-level="2">Pack: random layouts</a>
+    <a href="#sim-videos">Simulation rollouts</a>
+    <a href="#tools">Visual localizers</a>
+    <a href="#kpnet-video" data-level="2">KPNet + PnP in action</a>
+    <a href="#toolbox-video" data-level="2">SegNet on the toolbox</a>
+    <a href="#loc-compare" data-level="2">vs. generic perception</a>
+    <a href="#real">Real robot</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#efficiency" data-level="2">Deployment efficiency</a>
+    <a href="#build">Building the tools</a>
+    <a href="#teacher" data-level="2">Privileged teachers</a>
+    <a href="#student" data-level="2">Student distillation</a>
+    <a href="#kpnet" data-level="2">Keypoint localizer</a>
+    <a href="#protocol">Evaluation protocol</a>
+    <a href="#limitations">Limitations</a>
+  </nav>
+</aside>
+
+<!-- ======================================================== OVERVIEW -->
+<section id="overview" class="band dark first" data-nav="dark">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">Harness²</div>
+      <h2>Overview</h2>
+      <p class="lead">We present <strong>Harness²</strong>, a two-level harness for fine-grained manipulation. An <em>outer harness</em> (a coding agent, Claude, with simulator access) builds the <em>inner harness</em> that is deployed: a frozen VLM (Astra) with a router over tools it built for the task. At test time only the VLM, the router and the tools are used.</p>
+    </header>
+
+    <figure class="film-fig" id="film">
+      <figcaption class="film-head"><button class="pi" id="film-play" type="button" aria-label="Play the video"></button><h3>Video overview</h3><span class="dur">3:57</span></figcaption>
+      <div class="theater">
+        <video id="film-video" controls playsinline preload="metadata" poster="webpage/assets/poster/film.jpg" src="harness2_film.mp4"></video>
+        <div class="chapters" id="chapters" data-ch='[[0,"No human in the loop"],[18,"Zero-shot on real robots"],[46,"The problem"],[77,"A harness that builds a harness"],[148,"The insert_key build"],[176,"Simulation results"],[194,"Real robot vs. π0.5"]]'></div>
+      </div>
+    </figure>
+
+    <ol class="flow reveal" aria-label="Parts of this page">
+      <li><a href="#method"><img src="webpage/assets/poster/card_method.jpg" alt="" loading="lazy"><b>1. A harness that builds a harness</b><span class="fd">The outer agent rolls out the inner harness, localizes the first failing stage, and revises it in code or in weights.</span></a></li>
+      <li><a href="#results"><img src="webpage/assets/poster/card_results.jpg" alt="" loading="lazy"><b>2. Simulation results</b><span class="fd">68.6% mean first-attempt success on eight fine-grained RoboDojo tasks, best on every task.</span></a></li>
+      <li><a href="#tools"><img src="webpage/assets/poster/card_tools.jpg" alt="" loading="lazy"><b>3. Visual localizers</b><span class="fd">Keypoints on the CAD model + PnP return the metric offset a stage must control: 0.5 mm median.</span></a></li>
+      <li><a href="#real"><img src="webpage/assets/poster/card_real.jpg" alt="" loading="lazy"><b>4. Real robot</b><span class="fd">Built in simulation and transferred zero-shot: 23 of 30 trials, all 60 trials shown uncut.</span></a></li>
+    </ol>
+
+    <div class="more-list">
+      <details class="more" id="abstract"><summary><span class="mt">Abstract</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p>We present <strong>Harness²</strong>, a two-level harness for fine-grained manipulation. An <em>outer harness</em> (a coding agent, Claude, with simulator access) builds the <em>inner harness</em> that is deployed: a frozen VLM (Astra) with a router over tools it built for the task — VLA skills for control-limited stages, visual localizers for perception-limited stages, and scripts where the VLM's own behavior has become routine. At test time only the VLM, the router and the tools are used. On eight fine-grained RoboDojo tasks Harness² reaches 68.6% average first-attempt success against 38.5% for the best leaderboard entry per task (up to 8.2× on a single task, <code>fill_egg_holder</code>), needs 2.6× fewer VLM calls than direct VLM control on <code>plug_in_charger</code>, and succeeds in 23 of 30 real-robot trials.</p>
+      </div></details>
+      <details class="more"><summary><span class="mt">Key terms</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <dl class="terms">
+          <dt>Inner harness</dt><dd>What gets deployed: a frozen VLM (Astra), a router, and a skill pool. At each stage the VLM consults the router, calls a skill, and checks the outcome in new images.</dd>
+          <dt>Outer harness</dt><dd>A coding agent (Claude) with a shared experience library and build tools — simulators, trainers, a GPU scheduler. It exists only at training time, in simulation.</dd>
+          <dt>VLA skill</dt><dd>One π0.5 student conditioned on the stage instruction, distilled from privileged teachers; it runs a control-limited stage in closed loop at 25 Hz.</dd>
+          <dt>Visual localizer</dt><dd>Returns the metric quantity a stage must control, with a validity flag; it never moves the robot.</dd>
+          <dt>Script</dt><dd>A rule the VLM applied identically in every episode, compiled by the outer agent so it runs at the control rate.</dd>
+          <dt>Skill card · task notes</dt><dd>A skill card states the skill's function, precondition, cost in control steps, and measured reliability, but no task plan. Skill cards and task notes belong to the inner harness: they are what the deployed VLM reads.</dd>
+          <dt>Takeover probe</dt><dd>A distilled student replaces the privileged teacher on one stage of an otherwise successful chain; the result decides whether the stage gets a VLA skill or a visual localizer.</dd>
+        </dl>
+      </div></details>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================== METHOD -->
+<section id="method" class="band light from-dark" data-nav="light">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">01 · Method</div>
+      <h2>A harness that builds a harness</h2>
+      <p class="lead">The <strong>inner harness</strong> is what gets deployed: a frozen VLM (Astra) that calls a skill for each stage and checks the outcome in new images. The <strong>outer harness</strong>, a coding agent (Claude), builds it in simulation: <em>roll out</em>, <em>localize</em> the first failing stage, <em>revise</em> that stage in code or in weights.</p>
+    </header>
+    <figure class="wide reveal">
+      <div class="figure-frame"><img src="webpage/assets/img/pipeline.jpg" alt="Overview of Harness²: training in simulation (rollout, localize failure, revise) and frozen deployment in simulation and on the real robot." loading="lazy"></div>
+      <figcaption><span class="fig-label">Fig. 2 (from the paper).</span> In simulation, the outer harness (Claude, with a shared experience library and build tools: simulators, trainers, a GPU scheduler) builds the inner harness of each task by rolling it out on training layouts, localizing the first failing stage, and revising that stage in code or in weights, until every stage passes. The inner harness, Astra with a router over the skill pool, is then frozen and deployed from RGB and proprioception alone, in simulation and on the real robot. On <code>plug_in_charger</code>, π0.5 grasps, carries, and hands over the charger (S1–S3), and Astra aligns, inserts, and releases it with the KPNet offset tool (S4–S6). Click to enlarge.</figcaption>
+    </figure>
+
+    <h3 id="failure-modes">Two ways a VLM fails at fine manipulation</h3>
+    <div class="prose"><p>With only an end-effector motion tool, Astra succeeds on none of the eight tasks. The outer agent traces each failure to one of two causes and assigns a different kind of tool to each.</p></div>
+    <div class="cards reveal">
+      <div class="card card--inner">
+        <h4>Control-limited stage</h4>
+        <span class="big">→ VLA skill</span>
+        <p>The VLM picks the right action but cannot execute it reliably: its actions vary across runs of the same scene (10 of 18 tasks score differently in three repeats of the same layout), and tens of seconds per call leave grasping, handover and insertion effectively open loop. A π0.5 student distilled from privileged teachers runs the stage in closed loop at 25 Hz.</p>
+      </div>
+      <div class="card card--blue">
+        <h4>Perception-limited stage</h4>
+        <span class="big">→ visual localizer</span>
+        <p>The VLM sees the quantity it must control but misjudges it by centimeters, while the plug must go in within about 2 mm and 3°. A keypoint network trained on simulator labels returns the metric offset (0.5 mm median on <code>plug_in_charger</code>). A VLA student cannot replace it: it executes contact-rich motion well but cannot align within the tolerance.</p>
+      </div>
+    </div>
+
+    <h3 id="inner">Inner harness: skills in weights and in code</h3>
+    <div class="prose"><p>Existing agent harnesses turn experience into text and code over a fixed set of tools. Harness² also turns it into weights. The VLM keeps the decisions no fixed rule covers: which stage comes next, whether a stage succeeded, and how to recover.</p></div>
+    <div class="kinds reveal">
+      <div class="kind kind--vla"><b>VLA skills</b><span>weights</span><p>One π0.5 student conditioned on the stage instruction: a chunk of H = 50 joint actions from three cameras and proprioception, first h = 5 executed, then re-predicted.</p></div>
+      <div class="kind kind--loc"><b>Visual localizers</b><span>weights</span><p>Return the metric quantity a stage must control, with a validity flag. They never move the robot.</p></div>
+      <div class="kind kind--code"><b>Scripts</b><span>code</span><p>Rules the VLM applied identically in every episode, compiled by the outer agent to run at the control rate.</p></div>
+    </div>
+    <p class="hint">Hover over a stage to see who runs it and why.</p>
+    <div id="chain" class="chain reveal"></div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Task</th><th style="color:var(--inner)">VLA skills</th><th style="color:var(--blue)">Visual localizers</th><th style="color:var(--code)">Scripts</th></tr></thead>
+        <tbody>
+          <tr><td><code>plug_in_charger</code></td><td>grasp, carry, handover</td><td>KPNet + PnP (wrist)</td><td>—</td></tr>
+          <tr><td><code>insert_key</code></td><td>grasp–lift, handover</td><td>templates (head); KPNet + PnP (wrist)</td><td>carry, insert–turn</td></tr>
+          <tr><td><code>insert_tubes</code></td><td>—</td><td>KPNet (wrist); SegNet</td><td>funnel insert</td></tr>
+          <tr><td><code>fill_egg_holder</code></td><td>—</td><td>KPNet (head, wrist); classifier</td><td>grasp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-cap"><b>Tab. 1.</b> Inner harnesses built by the outer agent. The VLM sequences all skills and executes any stage not listed.</p>
+
+    <div class="more-list">
+      <details class="more"><summary><span class="mt">Guarded visual servo</span><span class="md">Correct the measured offset at a fixed height; descend only inside a funnel around the target (Eq. 1–2).</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="prose"><p><b>Guarded visual servo.</b> For fine alignment, the compiled rule corrects the measured offset <i>δ<sub>t</sub></i> at a fixed height and descends only inside a funnel around the target; after a failed insertion the arm retracts and re-measures:</p></div>
+        <div class="eq">g<sub>t</sub> <span class="up">=</span> <b class="up">1</b>[ ‖δ<sup>xy</sup><sub>t</sub>‖ &lt; ε<sub>xy</sub> <span class="up">∧</span> |δ<sup>yaw</sup><sub>t</sub>| &lt; ε<sub>yaw</sub> ], &nbsp;&nbsp; Δ<b class="up">p</b><sub>t</sub> <span class="up">=</span> −K δ<sup>xy,yaw</sup><sub>t</sub> − g<sub>t</sub> v<sub>z</sub> <b class="up">e</b><sub>z</sub><span class="n">(1)–(2)</span></div>
+      </div></details>
+      <details class="more"><summary><span class="mt">Interface rules</span><span class="md">Skills return observations, skill cards carry no task plan, and a skill with a violated precondition does not act.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Interface rules</b> (Supp. Sec. C). Three rules keep the VLM the judge of progress. (1) Skills return observations, not judgments of success: completion, steps used, measurements and new images. (2) A skill card states the skill's function, precondition, cost in control steps, and measured reliability, but no task plan. (3) A skill whose precondition is violated returns without acting, e.g., when nothing is held or the target is out of view. Skill cards and <em>task notes</em> belong to the inner harness: they are what the deployed VLM reads.</p>
+      </div></details>
+      <details class="more"><summary><span class="mt">Self-revision of the task notes</span><span class="md">The VLM revises its own task notes on 20 official layouts; frozen notes reach 97.6% (97.2% on the 145 unused layouts).</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="prose"><p><b>Self-revision</b> (Supp. Sec. C). The inner harness also accumulates experience by itself. Starting from the tools and their skill cards only, without any task note, the VLM revises its own task notes in two phases, as in experiential-learning agents: it first gathers experience on 20 official layouts — after each first attempt it receives the judged result, revises its notes and writes a summary — and the notes are then frozen and evaluated. Because the revision layouts are official layouts, success is also reported on the 145 layouts not used for revision. Self-revision changes only the task notes, never a tool, a weight or a skill card.</p></div>
+        <div class="hbars">
+          <div class="hbar hbar--ours"><span>Frozen notes · all official layouts</span><div class="hbar__track"><div class="hbar__fill" data-w="97.6"></div></div><span class="hbar__v">97.6</span></div>
+          <div class="hbar hbar--ours"><span>Frozen notes · 145 layouts not used for revision</span><div class="hbar__track"><div class="hbar__fill" data-w="97.2"></div></div><span class="hbar__v">97.2</span></div>
+        </div>
+        <p class="table-cap">Success (%) of the <code>plug_in_charger</code> inner harness with the frozen task notes, on all official layouts (Tab. 2) and on the 145 layouts not used for revision.</p>
+      </div></details>
+    </div>
+
+    <h3 id="outer">Outer harness: probe, build, revise</h3>
+    <div class="prose"><p>An episode succeeds only if every stage does: <i>P</i>(success) = ∏<sub><i>i</i></sub> <i>p<sub>i</sub></i>, with <i>p<sub>i</sub></i> = <i>P</i>(<i>c<sub>i</sub></i> | <i>c</i><sub>1</sub>, …, <i>c</i><sub><i>i</i>−1</sub>). The weakest stage bounds the task, and each stage can be built on the states its predecessors induce. The agent therefore decides, from stage success measured in rollouts, how to split the task, which skill type runs each stage, and what to change when a stage fails.</p></div>
+
+    <div id="loop" class="loop">
+      <div class="loop__fig">
+      <svg viewBox="0 0 340 340" role="img" aria-label="Outer-harness loop: decompose, allocate, roll out, localize, revise">
+        <circle class="loop__ring" cx="170" cy="170" r="122" fill="none" stroke="var(--outer)" stroke-width="2" opacity="0.45"/>
+        <circle cx="170" cy="170" r="58" fill="var(--outer-soft)"/>
+        <text x="170" y="164" text-anchor="middle" font-size="15" font-weight="600" fill="var(--outer)">Claude</text>
+        <text x="170" y="183" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">outer harness</text>
+        <g class="loop__node" transform="translate(170,48)"><circle r="34" fill="var(--card-solid)" stroke="var(--outer)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">decompose</text></g>
+        <g class="loop__node" transform="translate(286,132)"><circle r="34" fill="var(--card-solid)" stroke="var(--outer)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">allocate</text></g>
+        <g class="loop__node" transform="translate(242,268)"><circle r="34" fill="var(--card-solid)" stroke="var(--outer)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">roll out</text></g>
+        <g class="loop__node" transform="translate(98,268)"><circle r="34" fill="var(--card-solid)" stroke="var(--outer)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">localize</text></g>
+        <g class="loop__node" transform="translate(54,132)"><circle r="34" fill="var(--card-solid)" stroke="var(--outer)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">revise</text></g>
+      </svg>
+        <div class="loop__back">↺ until every stage passes · click a step</div>
+      </div>
+      <div class="loop__text">
+        <div data-pane="0"><h4><span class="loop__n">Step 1 of 5</span>Decompose</h4><p>The agent reads the task configuration and scoring code to recover the layout distribution and the tolerances, runs the VLM with only the base motion tool on a few layouts, and places stage boundaries where the failures in the transcripts cluster. Each stage gets a success predicate, a failure predicate, and a step budget. Recipes and checkpoints for similar stages are retrieved from the experience library first.</p></div>
+        <div data-pane="1" hidden><h4><span class="loop__n">Step 2 of 5</span>Allocate (takeover probe)</h4><p>A distilled student replaces the privileged teacher on one stage of an otherwise successful chain. If the chain still succeeds, the stage is learnable from images and goes to the VLA. If it fails although the teacher succeeds, the student cannot recover the controlled quantity at the required tolerance, and the stage gets a visual localizer. On <code>plug_in_charger</code> the alignment student fails every insertion (0/28) while the handover students succeed.</p></div>
+        <div data-pane="2" hidden><h4><span class="loop__n">Step 3 of 5</span>Roll out</h4><p>The inner harness — Astra, the router and the skill pool — runs on training layouts in the native simulator. Every tool, weight and script is developed on layouts the outer agent samples itself; official layouts are used for testing. The transcripts record every tool call, reading and VLM decision.</p></div>
+        <div data-pane="3" hidden><h4><span class="loop__n">Step 4 of 5</span>Localize failure</h4><p>From the transcripts the agent estimates the success <i>p̂<sub>i</sub></i> of every stage and finds the first stage below the gate <i>γ</i>: <i>i</i>* = min{ <i>i</i> : <i>p̂<sub>i</sub></i> &lt; <i>γ</i> }. Fixing a later stage first would be wasted effort, because its entry distribution changes once <i>S</i><sub><i>i</i>*</sub> is fixed.</p></div>
+        <div data-pane="4" hidden><h4><span class="loop__n">Step 5 of 5</span>Revise</h4><p>The agent attributes the failures of <i>S</i><sub><i>i</i>*</sub> to one of four causes and applies the matching fix. A revision is accepted only if it improves stage success in a paired comparison. What worked is written back to the experience library.</p>
+          <div class="causes">
+            <div class="cause"><b>coverage</b>missing training states → resample and retrain</div>
+            <div class="cause"><b>program</b>script bug → edit code</div>
+            <div class="cause"><b>interface</b>VLM misuses a working skill → change the skill card</div>
+            <div class="cause"><b>allocation</b>wrong skill type → re-probe</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="builds">Building a harness from scratch</h3>
+    <div class="prose"><p>The complete outer harness is an unmodified coding agent plus four text files. No code, checkpoint, tool or task note is given: every component of the inner harness is written or trained by the agent, starting from an empty experience library.</p></div>
+    <div class="cards cards--3 reveal">
+      <div class="card card--outer"><h4><code>insert_key</code></h4><span class="big">90.9% · 4.5 h</span><p>No human intervention. Moving the grasp toward the key's center of mass stopped drops at the handover; a learned key-tip localizer raised development success from 56% to 75%. 94.5% after 8.0 h.</p></div>
+      <div class="card card--outer"><h4><code>plug_in_charger</code></h4><span class="big">94.5% · 7.1 h</span><p>First frozen version, official seed 1, one human intervention (write the stage decomposition before recording student data). A takeover probe showed π0.5 cannot align or insert (0/20 each); fixing an IK-branch stall before the handover raised development success from 85.5% to 94.5%.</p></div>
+      <div class="card card--outer"><h4><code>hang_mugs</code></h4><span class="big">52.0 / 32.0% · 12.8 h</span><p>No human intervention. Success on <code>hang_mugs</code> / <code>hang_mugs_random</code> after 12.8 h. Failures on the high hooks led the agent to train an in-hand keypoint localizer.</p></div>
+    </div>
+    <p class="table-cap"><b>Supplementary table.</b> Builds from scratch. Time is wall clock until the reported version, excluding periods in which the outer agent had stopped and waited to be resumed.</p>
+
+    <div class="builds-grid">
+      <figure class="reveal">
+        <div class="figure-frame"><img src="webpage/assets/img/outer_harness.jpg" alt="The complete outer harness: an unmodified coding agent and the plain text it reads" loading="lazy"></div>
+        <figcaption><span class="fig-label">Supp. Fig. 5.</span> The complete outer harness: an unmodified coding agent and the plain text it reads. The three decisions of Sec. 3.3 are a few sentences of the method note.</figcaption>
+      </figure>
+      <div>
+        <ul class="ticks">
+          <li><b>78-line method note</b> — the three decisions (decompose, allocate, revise) as advice, with recipes for the replica, teacher, student, localizer and harness</li>
+          <li><b>23 lines of rules</b></li>
+          <li><b>A site file</b> with machines and accounts</li>
+          <li><b>A watchdog</b> that only restarts the session</li>
+        </ul>
+        <div class="note-call"><b>RGB-only deployment.</b> Privileged simulator state is used only for training — as teacher observations, as labels for students and localizers, and for scoring. The deployed inner harness reads only the three RGB cameras and proprioception, with fixed camera calibration and object CAD models as priors.</div>
+      </div>
+    </div>
+
+    <div class="more-list">
+      <details class="more"><summary><span class="mt">Build protocol</span><span class="md">72 h budget, self-sampled development layouts, each frozen version tested once on official layouts.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Build protocol.</b> A build from scratch starts with an empty experience library and a 72 h budget, develops only on layouts the agent samples itself, and tests each frozen version once on official layouts; the agent sees only the total success of such a test and selects versions on self-generated held-out layouts. A good harness is reached within hours, while the highest success needs longer iteration — 12.2 h on Plug (96.4% on official seed 1) and 8.0 h on Key (94.5%).</p>
+      </div></details>
+      <details class="more"><summary><span class="mt">Versions of the <code>insert_key</code> build</span><span class="md">Nine frozen versions over 9.5 h, each tested once on official seed 1: from 50.9% (classical localizers) to 94.5%.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="table-wrap">
+          <table class="td-wrap">
+            <thead><tr><th>Ver.</th><th>Time</th><th>Seed-1 SR</th><th>Main change</th></tr></thead>
+            <tbody>
+              <tr><td>v1</td><td>2.1 h</td><td>50.9</td><td>classical localizers, stages chained by scripts</td></tr>
+              <tr><td>v2</td><td>2.8 h</td><td>69.1</td><td>VLM sequences the tools; learned key-tip localizer</td></tr>
+              <tr><td>v3</td><td>3.6 h</td><td>67.3</td><td>regrasp before insertion; second servo near the lock</td></tr>
+              <tr><td>v4</td><td>4.5 h</td><td>90.9</td><td>lower lift after the grasp (also 96.4 on official seed 2)</td></tr>
+              <tr><td>v5</td><td>7.3 h</td><td>92.7</td><td>visual closed loop at the handover; slip detection and re-insertion</td></tr>
+              <tr><td>v6</td><td>7.7 h</td><td>92.7</td><td>key-tip localizer v5; larger servo correction</td></tr>
+              <tr class="ours"><td>v7</td><td>8.0 h</td><td>94.5</td><td>slow press until the key is seated; hold after the turn</td></tr>
+              <tr><td>v8</td><td>8.4 h</td><td>90.9</td><td>back off and re-press when jammed in the lock</td></tr>
+              <tr><td>v9</td><td>9.5 h</td><td>94.5</td><td>key-ring localizer (wrist) to detect slip during insertion</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap"><b>Supplementary table.</b> Versions of the <code>insert_key</code> build from scratch, each tested once on official seed 1 (%). From v5 on, official success stays at 91–95% and the agent adds tools for perturbed execution: on self-generated layouts with a 2 mm calibration error, success rises from about 20% to 91%.</p>
+      </div></details>
+      <details class="more"><summary><span class="mt">Interplay of the two loops</span><span class="md">When the inner harness stalls, the outer loop adds or replaces a tool for the failing stage.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Interplay of the two loops.</b> When the inner harness stalls, the outer loop attributes the failures and adds or replaces a tool for the failing stage. On <code>insert_key</code>, when the key slipped in the gripper during insertion, the agent trained a second localizer that measures the key ring rather than the key tip; on <code>hang_mugs</code>, the in-hand error of the mug on the high hooks was about twice that on the low hooks, so it trained an in-hand keypoint localizer. Iteration stops once neither self-revision nor an added or replaced tool raises success further.</p>
+      </div></details>
+      <details class="more"><summary><span class="mt">Experience library</span><span class="md">Stage recipes, protocols, failure–fix pairs, checkpoints and engineering lessons, keyed by stage type.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Experience library.</b> The library belongs to the outer harness. Stage recipes are keyed by stage type (e.g., <code>skill</code>, <code>keypoint_servo</code>, <code>script</code>) and retrieved before decomposition. Besides recipes, protocols, failure–fix pairs and checkpoints, it holds engineering lessons such as “match mass and friction to the evaluation simulator”, “no failure may out-score a success”, slimming simulation assets, scheduling GPU jobs, and keeping the training replica consistent with the native simulator. <code>insert_key</code> reused the insertion recipe of <code>plug_in_charger</code> directly; in builds from scratch the library is empty at the start. Skill cards and task notes, in contrast, belong to the inner harness.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= RESULTS -->
+<section id="results" class="band light" data-nav="light">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">02 · Simulation results</div>
+      <h2>Best on every task</h2>
+      <p class="lead">First attempt on every official layout: 165 episodes per task (3 seeds × 55; 188 for <code>fill_egg_holder</code>), with timeouts, refusals and reset failures counted as failures. Click a legend entry to hide a series.</p>
+    </header>
+    <div id="main-chart" class="chart card-pad"></div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr class="group"><th></th><th colspan="6">Hardest five</th><th colspan="4">Insertion</th><th></th></tr>
+          <tr><th>Method</th><th>Egg</th><th>Toolbox</th><th>Pack</th><th>Mugs</th><th>Organize</th><th class="avg">Avg.</th><th>Plug</th><th>Key</th><th>Tubes</th><th class="avg">Avg.</th><th class="avg">All</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Leaderboard best (2 Nov 2026)</td><td>6.0</td><td>10.0</td><td>30.0</td><td>32.0</td><td>36.0</td><td class="avg">22.8</td><td>70.0</td><td>32.0</td><td>92.0</td><td class="avg">64.7</td><td class="avg">38.5</td></tr>
+          <tr><td>Astra, direct control</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td class="avg">0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td class="avg">0.0</td><td class="avg">0.0</td></tr>
+          <tr><td>Auriga</td><td>0.7</td><td>0.0</td><td>14.7</td><td>4.0</td><td>19.3</td><td class="avg">7.7</td><td>20.7</td><td>0.0</td><td>46.0</td><td class="avg">22.2</td><td class="avg">13.2</td></tr>
+          <tr><td>PyRUA-Lean</td><td>6.0</td><td>0.0</td><td>30.0</td><td>12.0</td><td>4.0</td><td class="avg">10.4</td><td>16.0</td><td>0.0</td><td>50.0</td><td class="avg">22.0</td><td class="avg">14.8</td></tr>
+          <tr><td>π0.5</td><td>0.0</td><td>0.0</td><td>2.7</td><td>0.0</td><td>0.0</td><td class="avg">0.5</td><td>0.0</td><td>0.0</td><td>3.3</td><td class="avg">1.1</td><td class="avg">0.8</td></tr>
+          <tr class="ours"><td>Harness² (ours)</td><td>48.9</td><td>79.4</td><td>50.3</td><td>34.5</td><td>47.3</td><td class="avg">52.1</td><td>97.6</td><td>95.2</td><td>95.2</td><td class="avg">96.0</td><td class="avg">68.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-cap"><b>Tab. 2.</b> First-attempt success rate (%). Baselines from the RoboDojo leaderboard as of 2 Nov 2026 (150 episodes per task); Auriga from its report. For Pack and Mugs the leaderboard averages base and random layouts, while Harness² is measured on base layouts only (random layouts of Pack below). Best entry per task: PyRUA-Lean (Egg, Pack), GO-3 Nano (Toolbox, Plug, Key, Tubes), VPP2 (Mugs), Q0-Preview (Organize). Astra direct control is the organizers' GPT-6 Astra reference harness — the same VLM as in Harness² with only the base tools, so the whole gap is attributable to the built tools.</p>
+
+    <div class="more-list">
+      <details class="more" id="per-seed"><summary><span class="mt">Per-seed results</span><span class="md">First-attempt success of Harness² on each of the three official seeds, for all eight tasks.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Task</th><th>Seed 0</th><th>Seed 1</th><th>Seed 2</th><th>Total (%)</th></tr></thead>
+            <tbody>
+              <tr><td><code>fill_egg_holder</code></td><td>31/64</td><td>34/63</td><td>27/61</td><td>92/188 (48.9)</td></tr>
+              <tr><td><code>store_tools_in_toolbox</code></td><td>42/55</td><td>48/55</td><td>41/55</td><td>131/165 (79.4)</td></tr>
+              <tr><td><code>pack_objects_into_boxes</code></td><td>32/55</td><td>23/55</td><td>28/55</td><td>83/165 (50.3)</td></tr>
+              <tr><td><code>hang_mugs</code> (latest version)</td><td>20/30</td><td>13/30</td><td>16/30</td><td>49/90 (54.4)</td></tr>
+              <tr><td><code>hang_mugs_random</code> (latest version)</td><td>6/30</td><td>8/30</td><td>11/30</td><td>25/90 (27.8)</td></tr>
+              <tr><td><code>organize_table</code></td><td>26/55</td><td>25/55</td><td>27/55</td><td>78/165 (47.3)</td></tr>
+              <tr><td><code>plug_in_charger</code></td><td>54/55</td><td>53/55</td><td>54/55</td><td>161/165 (97.6)</td></tr>
+              <tr><td><code>insert_key</code></td><td>53/55</td><td>51/55</td><td>53/55</td><td>157/165 (95.2)</td></tr>
+              <tr><td><code>insert_tubes</code></td><td>52/55</td><td>53/55</td><td>52/55</td><td>157/165 (95.2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap"><b>Supplementary table.</b> First-attempt success of Harness² per official seed (totals as in Tab. 2, except <code>hang_mugs</code>, which gives the latest version on the base and random layouts, 30 per seed; Tab. 2 reports 57/165, 34.5%). On <code>fill_egg_holder</code>, 7 of the 195 official layouts produce a broken initial scene and are discarded, as in the official evaluation.</p>
+      </div></details>
+      <details class="more" id="pack-random"><summary><span class="mt">Random layouts of <code>pack_objects_into_boxes</code></span><span class="md">Unseen object models: 36.7% on random and 58.2% on base layouts, against 20.0% and 40.0% for the best entry.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="prose"><p>Base and random layouts are two configurations of the task; random layouts use object models that never appear in the base layouts. After Tab. 2, the harness was iterated further and tested on the random configuration as well; the modules added for random-layout failures (localizer training on closed-loop mid-episode frames, box re-alignment) are shared by both configurations, so the base result also improves, from 83/165 to 96/165. All official base and random layouts (3 × 55 and 3 × 30) are evaluated in a new run under the protocol of Tab. 2, with decisions from RGB and proprioception only; the head-camera localizer never sees a random-layout object model. On each split the best leaderboard entry lies below our 95% interval. Most failures leave an object outside the box (shoe, electric toothbrush, car), followed by the toothbrush orientation and, on random layouts, the facing direction of the car.</p></div>
+        <div class="hbars">
+          <div class="hbar hbar--ours"><span>Harness², base</span><div class="hbar__track"><div class="hbar__fill" data-w="58.2"></div></div><span class="hbar__v">58.2</span></div>
+          <div class="hbar"><span>Best entry, base</span><div class="hbar__track"><div class="hbar__fill" data-w="40"></div></div><span class="hbar__v">40.0</span></div>
+          <div class="hbar hbar--ours"><span>Harness², random (unseen objects)</span><div class="hbar__track"><div class="hbar__fill" data-w="36.7"></div></div><span class="hbar__v">36.7</span></div>
+          <div class="hbar"><span>Best entry, random</span><div class="hbar__track"><div class="hbar__fill" data-w="20"></div></div><span class="hbar__v">20.0</span></div>
+          <div class="hbar hbar--ours"><span>Harness², mean (leaderboard metric)</span><div class="hbar__track"><div class="hbar__fill" data-w="47.4"></div></div><span class="hbar__v">47.4</span></div>
+          <div class="hbar"><span>Best entry, mean</span><div class="hbar__track"><div class="hbar__fill" data-w="30"></div></div><span class="hbar__v">30.0</span></div>
+        </div>
+        <p class="table-cap"><b>Supplementary table.</b> Base 96/165 (seeds 31/30/35), 95% Wilson interval 50.6–65.4; random 33/90 (11/10/12), interval 27.4–47.0. Best entry: PyRUA-Lean. On <code>hang_mugs</code>, the latest version reaches 54.4% (49/90) on base and 27.8% (25/90) on random layouts over the three official seeds, a mean of 41.1% against 32.0% for the best entry, as computed by the leaderboard.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== SIM VIDEOS -->
+<section id="sim-videos" class="band dark from-light" data-nav="dark">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">03 · Simulation rollouts</div>
+      <h2>Simulation rollouts</h2>
+      <p class="lead">Successful episodes of the frozen inner harnesses on official layouts (seeds 0, 1, 2); head, left wrist and right wrist cameras, one frame per control step. They were re-run to record video and illustrate, not replace, the success rates. No video for <code>hang_mugs</code>.</p>
+    </header>
+    <div id="sim-gallery" class="reveal"></div>
+  </div>
+</section>
+
+<!-- =========================================================== TOOLS -->
+<section id="tools" class="band light from-dark" data-nav="light">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">04 · Visual localizers</div>
+      <h2>See the millimeter</h2>
+      <p class="lead">Keypoints, not masks: a few keypoints fix a 6-D pose even when the gripper hides part of the object, while a mask centroid shifts. Labels are CAD keypoints projected with ground-truth poses, so nothing is annotated; training images come from teacher and student rollouts and include gripper occlusion.</p>
+    </header>
+
+    <h3 id="kpnet-video">KPNet + PnP on <code>plug_in_charger</code></h3>
+    <div class="prose"><p>Original episodes of the final evaluation run, with the deployed tool code re-run offline on every frame of both wrist cameras; where Astra really called <code>measure_plug_offset</code>, the offline result matches the returned reading digit for digit (8 calls checked). Watch the offset close to under a millimeter before insertion.</p></div>
+    <div id="tool-gallery" class="reveal"></div>
+
+    <h3 id="toolbox-video">SegNet and in-hand KPNet on <code>store_tools_in_toolbox</code></h3>
+    <div class="prose"><p>SegNet (ResNet-34 with an FPN decoder, 10 classes, 16.3k images) segments the tools — hammer red, wrench blue, pliers green, tape measure yellow, toolbox gray — and outlines each tool's empty slot; the pipeline uses it at the start to estimate tool poses and the box pose. In-hand KPNet (19 keypoints, head and wrist variants) tracks the pose of the held tool. Held-out tool-mask mIoU is 0.954 (slot mIoU 0.853), against 0.594 for SAM3 zero-shot.</p></div>
+    <div id="toolbox-gallery" class="reveal"></div>
+
+    <h3 id="loc-compare">Against generic perception</h3>
+    <div class="prose"><p>We compare the keypoint localizer with the SAM3-based perception of PyRUA-Lean and Auriga on all 1174 frames at which the VLM called the localizer after the handover (official seeds 0 and 2). Every method receives the same three RGB images and end-effector poses; Auriga additionally gets <em>ground-truth depth</em> in place of VGGT.</p></div>
+    <figure class="wide reveal">
+      <div class="figure-frame"><img src="webpage/assets/img/loc_compare.jpg" alt="Localization comparison of KPNet and SAM3 on plug_in_charger, simulation and real." loading="lazy"></div>
+      <figcaption><span class="fig-label">Fig. 3 (from the paper).</span> KPNet keypoints with PnP vs. SAM3 masks on the head and wrist cameras, in simulation and on the real robot; (a) share of near frames within 3 mm; (b) localization error. Even with true depth, Auriga is biased by about 6 mm from the head camera because the mask includes the strip's visible side faces (estimated length 14.0 cm vs. 15.9 cm). Click to enlarge.</figcaption>
+    </figure>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr class="group"><th></th><th></th><th colspan="3">All frames</th><th>Near</th><th></th></tr>
+          <tr><th>Method</th><th>Found (%)</th><th>Med. (mm)</th><th>p90 (mm)</th><th>&lt;3 mm (%)</th><th>&lt;3 mm (%)</th><th>Time (s)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PyRUA-Lean (head)</td><td>74.3</td><td>2.1</td><td>9.6</td><td>47.6</td><td>51.1</td><td>3.3</td></tr>
+          <tr><td>PyRUA-Lean (wrist)</td><td>84.7</td><td>7.0</td><td>41.4</td><td>25.5</td><td>30.7</td><td>2.0</td></tr>
+          <tr><td>Auriga† (head)</td><td>71.0</td><td>6.2</td><td>8.8</td><td>0.2</td><td>0.2</td><td>0.3</td></tr>
+          <tr><td>Auriga† (wrist)</td><td>78.4</td><td>5.7</td><td>38.8</td><td>21.3</td><td>25.8</td><td>0.4</td></tr>
+          <tr class="ours"><td>KPNet + PnP (ours)</td><td>78.7</td><td>0.5</td><td>5.6</td><td>67.2</td><td>78.7</td><td>0.13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-cap"><b>Tab. 5.</b> Mean xy error of the three outlet positions; Near: 963 frames with the gripper tip within 6 cm of the strip. Missing estimates count as failures in the &lt;3 mm rates. †With ground-truth depth instead of VGGT, SAM3 instead of SAM3.1 (weights unavailable). For both baselines the 180° ambiguity of the strip is resolved toward the ground truth. Per seed, KPNet is within 3 mm on 70.2% / 64.1% of all frames, PyRUA-Lean (head) on 49.8% / 45.3%. The frames come from trajectories of the KPNet-based harness, not from the states each baseline would reach on its own.</p>
+
+    <div class="more-list">
+      <details class="more"><summary><span class="mt">KPNet vs. DINOv3</span><span class="md">Keypoint heads on DINOv3 features vs. KPNet (11.5 M parameters): 0.13 mm vs. 0.44 mm median offset error on the same 85,815 training frames.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="prose"><p><b>KPNet vs. DINOv3.</b> Keypoint heads on DINOv3 features, on a separate test set of <code>plug_in_charger</code>: frames of official opposite-side layouts in which the receiving gripper holds the charger with a true offset below 20 mm (about 580 frames). These frames are closer to the outlet than those of Tab. 5, so KPNet's errors are smaller there. Both are trained on the same 85,815 frames; KPNet is fine-tuned end to end (12 epochs, ≈1.7 h on one GPU), whereas the DINOv3 heads are trained on frozen features under a 30-minute budget (2–5 epochs), so the comparison favors KPNet in training passes.</p></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Params</th><th>Med. / p90 (mm)</th><th>&lt;3 mm</th></tr></thead>
+            <tbody>
+              <tr><td>DINOv3 ViT-B, zero-shot match (16 reference frames)</td><td>86 M</td><td>35.1 / 50.7</td><td>0.5%</td></tr>
+              <tr><td>DINOv3 ViT-L, zero-shot match</td><td>303 M</td><td>20.7 / 38.0</td><td>1.4%</td></tr>
+              <tr><td>DINOv3 ViT-L, frozen + head</td><td>303 M + 2.8 M</td><td>0.61 / 1.35</td><td>96.2%</td></tr>
+              <tr><td>DINOv3 ViT-B, frozen + head</td><td>86 M + 2.2 M</td><td>0.44 / 1.03</td><td>97.0%</td></tr>
+              <tr class="ours"><td>KPNet (ours)</td><td>11.5 M</td><td>0.13 / 0.40</td><td>98.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap"><b>Supplementary table.</b> Offset error on <code>plug_in_charger</code>. On <code>fill_egg_holder</code>, a wrist KPNet locates the egg center to 0.51 mm median (p90 2.08 mm, 88.8% below 3 mm); a head KPNet locates the holder to 0.26 mm median and the basket to 1.96 mm on 62 held-out official frames.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ REAL -->
+<section id="real" class="band dark from-light" data-nav="dark">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">05 · Real robot</div>
+      <h2>Zero-shot on real robots</h2>
+      <p class="lead">A real ARX X5 pair with three RGB cameras and 3D-printed objects (same CAD as in simulation). The inner harness built in simulation runs unchanged: VLA skills and localizers are trained only in simulation and transferred zero-shot, with real-time chunking. Reference: π0.5 post-trained on 100 teleoperated demonstrations per task on the same setup, 10 trials per task. All 60 trials are shown uncut, failures included (Harness² at 4×, π0.5 at 8×).</p>
+    </header>
+    <div class="real-top">
+      <div class="realbars reveal" id="realbars" aria-label="Real-robot success per task">
+        <div class="rb-h"><span><i style="background:var(--c-ours)"></i>Harness² · 0 real demos</span><span><i style="background:var(--c-pi)"></i>π0.5 · 100 teleoperated demos</span></div>
+        <div class="rb"><span class="rb-t"><code>plug_in_charger</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="90"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="20"></div></div></div><span class="rb-v"><b>9/10</b><br>2/10</span></div>
+        <div class="rb"><span class="rb-t"><code>insert_key</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="90"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="0"></div></div></div><span class="rb-v"><b>9/10</b><br>0/10</span></div>
+        <div class="rb"><span class="rb-t"><code>fill_egg_holder</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="50"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="50"></div></div></div><span class="rb-v"><b>5/10</b><br>5/10</span></div>
+      </div>
+      <div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Method</th><th>Real demos</th><th>Plug</th><th>Key</th><th>Egg</th></tr></thead>
+            <tbody>
+              <tr><td>π0.5, teleoperated data</td><td>100</td><td>2/10</td><td>0/10</td><td>5/10</td></tr>
+              <tr class="ours"><td>Harness² (Tab. 7)</td><td>0</td><td>9/10</td><td>9/10</td><td>5/10</td></tr>
+              <tr class="ours"><td>Harness², time per trial</td><td></td><td>100 s</td><td>137 s</td><td>219 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="table-cap"><b>Real-robot success.</b> π0.5 is post-trained on 100 teleoperated demonstrations per task; Harness² uses no real-robot demonstrations. With 100 demonstrations, π0.5 succeeds as often as the harness on <code>fill_egg_holder</code> (5/10), but in 2/10 trials on <code>plug_in_charger</code> and in none on <code>insert_key</code>, the two tasks that need millimeter-level alignment after a handover, where the harness succeeds in 9 of 10; in simulation the takeover probe (Tab. 4) shows the same limit (0/28 on alignment). 95% Wilson intervals: 59.6–98.2 (9/10), 23.7–76.3 (5/10), 5.7–51.0 (2/10), 0–27.8 (0/10); Fisher exact test, Harness² vs. π0.5: p = 0.005 on Plug, p &lt; 10<sup>−3</sup> on Key.</p>
+    <div id="real-gallery" class="reveal"></div>
+
+    <div class="more-list">
+      <details class="more"><summary><span class="mt">Stage decomposition on the real robot</span><span class="md">The stages found by the outer agent in simulation, used unchanged on the real robot, from a randomized layout to the end of each stage.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <figure class="wide">
+          <div class="figure-frame"><img src="webpage/assets/img/stages.jpg" alt="Stage decomposition on the real robot for fill_egg_holder, plug_in_charger and insert_key." loading="lazy"></div>
+          <figcaption><span class="fig-label">Supplementary figure.</span> Stage decomposition found by the outer agent in simulation and used unchanged on the real robot. Each row starts from a randomized layout and shows the end of each stage: <code>fill_egg_holder</code> (grasp, lift, carry, place), <code>plug_in_charger</code> and <code>insert_key</code> (grasp, carry to the handover pose, hand over, align and insert). Click to enlarge.</figcaption>
+        </figure>
+      </div></details>
+      <details class="more"><summary><span class="mt">Speed on the real robot</span><span class="md">Estimated speed-ups of 14.8×, 8.1× and 14.7× over direct VLM control, from the measured 100 s, 137 s and 219 s per trial.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Speed on the real robot.</b> The “about 10×” of the abstract refers to the real robot. Direct VLM control was not run on the real robot; its time is estimated from the control steps of our successful simulated episodes at one VLM call per 5 steps and ≈25 s per call: 1475 s, 1110 s and 3225 s, i.e., speed-ups of 14.8×, 8.1× and 14.7× over the measured 100 s, 137 s and 219 s. The measured comparison in simulation is Tab. 6 (below).</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== ANALYSIS -->
+<section id="analysis" class="band light from-dark" data-nav="light">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">06 · Analysis</div>
+      <h2>Analysis</h2>
+    </header>
+    <h3 style="margin-top:0">Takeover probe: control-limited vs. perception-limited</h3>
+    <div class="prose"><p>The student matches the teacher on grasp, carry and handover but cannot align: it reaches 4–9 mm of the outlet, descends, and hits the strip.</p></div>
+    <div class="probe reveal">
+      <div class="probe-row"><span class="probe-l">S1–S3 <b>Teacher</b> · S4–S5 <b>Teacher</b></span><div class="hbar__track"><div class="hbar__fill probe-ok" data-w="100"></div></div><span class="hbar__v">28/28</span></div>
+      <div class="probe-row"><span class="probe-l">S1–S3 <b class="t-inner">Student</b> · S4–S5 <b>Teacher</b></span><div class="hbar__track"><div class="hbar__fill probe-ok" data-w="71.4"></div></div><span class="hbar__v">20/28</span></div>
+      <div class="probe-row"><span class="probe-l">S1–S3 <b>Teacher</b> · S4–S5 <b class="t-inner">Student</b></span><div class="hbar__track"><div class="hbar__fill probe-ok" data-w="0"></div></div><span class="hbar__v"><b>0/28</b></span></div>
+    </div>
+    <div class="table-wrap reveal" style="max-width:var(--col)">
+      <table>
+        <thead><tr><th>S1–S3 (grasp, carry, handover) by</th><th>S4–S5 (align, insert) by</th><th>Full chain</th></tr></thead>
+        <tbody>
+          <tr><td>Teacher</td><td>Teacher</td><td>28/28</td></tr>
+          <tr><td>Student</td><td>Teacher</td><td>20/28</td></tr>
+          <tr><td>Teacher</td><td>Student</td><td><b>0/28</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-cap"><b>Tab. 4.</b> 14 handover layouts × 2. Rows 2–3 use an earlier student (25/28 handover).</p>
+
+    <div class="more-list">
+      <details class="more"><summary><span class="mt">Is it just the frozen vision encoder?</span><span class="md">No: unfreezing the encoder lowers handover completion on <code>insert_key</code> and does not fix alignment on <code>plug_in_charger</code>.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Is it just the frozen vision encoder?</b> No. On <code>insert_key</code>, one DAgger round of the grasp–lift and handover student was trained twice from the same student on identical data with the same seed (lr 5×10⁻⁵, batch 96, 3k steps), once frozen and once unfrozen: on 100 paired layouts, handover completion fell from 90 to 35 (from 88 to 60 with a second weighting of the DAgger data). On the alignment stage of <code>plug_in_charger</code>, two students trained the same way reach 2/28 (frozen) and 3/28 (unfrozen) after 3k steps, and 0/28 both after 1k and 2k steps. The deployed students keep the encoder frozen.</p>
+      </div></details>
+    </div>
+
+    <h3 id="efficiency">Deployment efficiency</h3>
+    <div class="prose"><p>Under direct control every 5 control steps cost one VLM call (24 s median on <code>plug_in_charger</code>): an episode reaches the 400-step limit after 80 calls and 33 min without succeeding, spending 99% of its time in the VLM. In Harness² a skill call runs a whole stage in closed loop, and scripts run the carry and insert stages of <code>insert_key</code> and <code>insert_tubes</code> without the VLM.</p></div>
+    <div class="hbars">
+      <div class="hbar"><span>Astra direct · VLM calls</span><div class="hbar__track"><div class="hbar__fill" data-w="100" style="background:var(--c-astra)"></div></div><span class="hbar__v">80</span></div>
+      <div class="hbar hbar--ours"><span>Harness² · VLM calls</span><div class="hbar__track"><div class="hbar__fill" data-w="38.75"></div></div><span class="hbar__v">31</span></div>
+      <div class="hbar"><span>Astra direct · time (s)</span><div class="hbar__track"><div class="hbar__fill" data-w="100" style="background:var(--c-astra)"></div></div><span class="hbar__v">1956</span></div>
+      <div class="hbar hbar--ours"><span>Harness² · time (s)</span><div class="hbar__track"><div class="hbar__fill" data-w="53.6"></div></div><span class="hbar__v">1049</span></div>
+    </div>
+    <p class="table-cap"><b>Tab. 6.</b> Median per episode on <code>plug_in_charger</code> (direct control 15 episodes at 0.0% success; Harness² 165 episodes at 96.4%). VLM calls count Astra-issued action chunks plus tool calls; time to success is capped at the episode limit for failures, and the simulator does not advance while the VLM thinks. In Harness², grasp, alignment and insertion take 252 s (student 156 s, VLM 96 s); most of the remaining time is the final arm reset, which the VLM still drives chunk by chunk (28 chunks, 756 s).</p>
+  </div>
+</section>
+
+<!-- =========================================================== BUILD -->
+<section id="build" class="band light" data-nav="light">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">07 · Building the tools</div>
+      <h2>Building the tools</h2>
+      <p class="lead">Building is part of the outer loop, not a separate phase. Every skill in weights is trained by the outer agent: it builds training scenes (sampled uniformly; official layouts held out), writes rewards and configurations, launches the jobs, and accepts a checkpoint only if the stage passes the gate.</p>
+    </header>
+
+    <div class="cards cards--3 reveal">
+      <a class="card card--outer card--link" href="#teacher"><h4>1 · Privileged teacher</h4><span class="big">chunked TD3 + anchor</span><p>State-based RL per stage in an Isaac Lab replica aligned with the native simulator, starting from states the previous stage really reaches.</p></a>
+      <a class="card card--inner card--link" href="#student"><h4>2 · Student</h4><span class="big">chunk-level DAgger → π0.5</span><p>All accepted teachers distilled into one RGB-only π0.5 student, conditioned on the stage instruction.</p></a>
+      <a class="card card--blue card--link" href="#kpnet"><h4>3 · Keypoint localizer</h4><span class="big">KPNet + PnP</span><p>11.5 M-parameter keypoint network on the wrist camera, labeled from CAD keypoints and simulator poses.</p></a>
+    </div>
+
+    <div class="more-list">
+      <details class="more" id="teacher"><summary><span class="mt">Privileged teachers: chunked TD3 with an anchor</span><span class="md">Potential-based reward, chunk critic and anchored actor loss (Eq. 5–7); two anchor phases.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+    <div class="prose">
+      <p>The native simulator is too slow for RL, so the agent builds a state-based replica in Isaac Lab (128–2048 environments per GPU) whose friction, inertia and solver iterations are aligned with the native simulator. Episodes start from a bank of end states that the previous stage actually reaches natively, so upstream errors are part of training. The reward is potential-based, where Φ measures progress toward the stage goal, c is a step cost and r<sup>term</sup> rewards success or penalizes failure:</p>
+    </div>
+    <div class="eq">r<sub>t</sub> <span class="up">=</span> α (Φ<sub>t</sub> − Φ<sub>t−1</sub>) − c + r<sup>term</sup><sub>t</sub><span class="n">(5)</span></div>
+    <div class="prose"><p>The teacher outputs a chunk of C = 5 actions; twin critics evaluate a whole chunk, with clipped target-policy smoothing (σ 0.2, clip 0.5), delayed actor updates (every 2 critic updates) and τ = 0.005:</p></div>
+    <div class="eq">y<sub>t</sub> <span class="up">=</span> Σ<sub>k=0</sub><sup>C−1</sup> γ<sup>k</sup> r<sub>t+k</sub> + γ<sup>C</sup> min<sub>j=1,2</sub> Q<sub>φ′<sub>j</sub></sub>( s<sub>t+C</sub>, π<sub>θ′</sub>(s<sub>t+C</sub>) + ε )<span class="n">(6)</span></div>
+    <div class="prose"><p>The actor loss normalizes the critic term and pulls the actor toward an anchor policy π̄:</p></div>
+    <div class="eq">ℒ<sub>actor</sub>(θ) <span class="up">=</span> 𝔼<sub>s</sub>[ − <span class="frac"><span>Q<sub>φ</sub>(s, π<sub>θ</sub>(s))</span><span>𝔼|Q<sub>φ</sub>|</span></span> + λ ‖π<sub>θ</sub>(s) − π̄(s)‖² ]<span class="n">(7)</span></div>
+    <div class="cards reveal">
+      <div class="card card--outer"><h4>Phase 1 · reference anchor</h4><p>π̄ is a rule-based reference controller evaluated online at the visited states (unlike offline TD3+BC, which targets a fixed dataset). The buffer is seeded with 4 noisy reference rollouts; the actor is pretrained by BC for 2000 steps; the first 20 iterations train only the critic. λ then decays linearly from 50 to 5. The actor also sees the reference chunk as input, dropped with probability 0.5, and is deployed with it set to zero.</p></div>
+      <div class="card card--outer"><h4>Phase 2 · best-policy anchor</h4><p>When evaluated success improves by less than 0.003 over 2–4 evaluations (after ≥ 40 iterations), the reference is removed, the actor reloads the best policy so far with a fresh Adam (lr 3×10⁻⁵), and the critic alone is retrained for 5 iterations. π̄ is then the best policy so far, refreshed on every new best, with λ = 30 in most runs. On <code>plug_in_charger</code> the grasp, carry and handover teachers passed the gate already in phase 1.</p></div>
+    </div>
+      </div></details>
+      <details class="more"><summary><span class="mt">Teacher hyperparameters and comparison with TD3</span><span class="md">Network sizes, update schedule and acceptance gate; what changes relative to TD3.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="prose small"><p>Actor and twin critics: MLPs with 3 × 256 hidden units, layer norm, GELU; tanh-bounded chunk output. Each iteration collects one batch with exploration noise 0.1, then performs 8⌈T/C⌉ updates for stage horizon T (update-to-data ratio 8), batch 4096, buffer 2×10⁶, Adam lr 3×10⁻⁴, gradient clip 10. On <code>plug_in_charger</code> a teacher trains for 300 iterations with 512 environments. A teacher is accepted only when its per-stage and full-chain success on held-out native layouts passes γ, with and without perturbed entry states.</p></div>
+        <div class="table-wrap" style="max-width:var(--col)">
+          <table>
+            <thead><tr><th>Item</th><th>TD3</th><th>Ours</th></tr></thead>
+            <tbody>
+              <tr><td>Setting</td><td>online, off-policy</td><td>online, off-policy, parallel replica</td></tr>
+              <tr><td>Action</td><td>single step</td><td>chunk of C = 5; critic on chunk</td></tr>
+              <tr><td>Critics</td><td>twin, smoothing, delay</td><td>same (0.2 / 0.5, delay 2, τ = 0.005)</td></tr>
+              <tr><td>Actor loss</td><td>−Q</td><td>−Q / 𝔼|Q| + λ‖π − π̄‖²</td></tr>
+              <tr><td>Anchor π̄</td><td>—</td><td>reference, then best policy</td></tr>
+              <tr><td>Initialization</td><td>random</td><td>BC on reference, 20 critic-only iters</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></details>
+      <details class="more" id="student"><summary><span class="mt">Student distillation: chunk-level DAgger into π0.5</span><span class="md">Teacher/student mixing per 5-step chunk, aggregated data, action expert trained from the base checkpoint (Eq. 8).</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+    <div class="prose"><p>All accepted teachers are distilled into one π0.5 student conditioned on the stage instruction. The student sees only the three camera images and proprioception o<sub>t</sub>; the teacher π* sees the simulator state s<sub>t</sub>. Data are aggregated over iterations in the native simulator:</p></div>
+    <div class="eq">𝒟<sub>k+1</sub> <span class="up">=</span> 𝒟<sub>k</sub> ∪ { ( o<sub>t</sub>, π*(s<sub>t</sub>) ) }<sub>t ∼ β<sub>k</sub>π* + (1−β<sub>k</sub>) π̂<sub>k</sub></sub><span class="n">(8)</span></div>
+    <div class="prose">
+      <p>Each action chunk is executed by the teacher with probability β<sub>k</sub> and by the current student otherwise, with β = 1, 0.5, 0.3, 0.1, 0 for k = 0…4; every visited state is labeled with the teacher's clean chunk. In iteration 0, half of the episodes add DART-style noise (σ 0.15) to executed teacher actions, stage entries are perturbed by about 1 cm and 5° (at most 3 cm and 15°), failed episodes are kept, and stuck segments get weight 0.2. After each iteration the student is retrained on the aggregate from the π0.5 base checkpoint.</p>
+      <p>The student outputs 50 actions (joint increments and absolute gripper commands) and executes the first 5. Only the action expert (~430 M parameters) is trained with the flow-matching loss; the vision tower and language model (~2.9 B) stay frozen, with no low-rank adaptation. Training: 4 H200 GPUs, batch 640, lr 8×10⁻⁵ with cosine decay, 2.5–3.3k steps per round.</p>
+    </div>
+      </div></details>
+      <details class="more"><summary><span class="mt">Comparison with DAgger</span><span class="md">Chunk-level mixing, a fixed β schedule, and retraining from the base checkpoint on the aggregate.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="table-wrap" style="max-width:var(--col)">
+          <table>
+            <thead><tr><th>Item</th><th>DAgger</th><th>Ours</th></tr></thead>
+            <tbody>
+              <tr><td>Mixing</td><td>per step</td><td>per 5-step chunk</td></tr>
+              <tr><td>β schedule</td><td>β₁ = 1, then decay</td><td>1, 0.5, 0.3, 0.1, 0</td></tr>
+              <tr><td>Labels</td><td>π*(s) on visited states</td><td>teacher chunk on visited states</td></tr>
+              <tr><td>Retraining</td><td>on aggregated 𝒟</td><td>on aggregated 𝒟, from base</td></tr>
+              <tr><td>Observations</td><td>shared</td><td>teacher: state; student: RGB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></details>
+      <details class="more" id="kpnet"><summary><span class="mt">Keypoint localizer</span><span class="md">Network, training, and why the wrist camera: 3 px of noise is 0.9 mm there, 1 px is ≈15 mm on the head camera.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+    <div class="cards cards--3 reveal">
+      <div class="card card--blue"><h4>Network</h4><p>ResNet-18 encoder (ImageNet init) with an FPN-style decoder (128-channel laterals). Full 640×480 input; one stride-4 heatmap per keypoint, soft-argmax to pixels, plus a visibility logit from pooled features. 11.45–11.46 M parameters.</p></div>
+      <div class="card card--blue"><h4>Training</h4><p>L1 loss on visible keypoints plus BCE on visibility; AdamW (lr 3×10⁻⁴ head, 10⁻⁴ backbone), one warm-up epoch, cosine decay; keep the epoch with the best dev error. Self-check: the measured offset must be ≈0 at the end of successful teacher insertions.</p></div>
+      <div class="card card--blue"><h4>Why the wrist camera</h4><p>Before training, the agent propagates pixel noise on ground-truth keypoints through PnP. On the wrist camera, 3 px of noise gives a 0.9 mm median offset error (94% below 2 mm); on the head camera 1 px is already ≈15 mm.</p></div>
+    </div>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ PROTOCOL + LIMITATIONS -->
+<section id="protocol" class="band light" data-nav="light">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <header class="sh sh--sm"><div class="kicker">08</div><h2>Evaluation protocol</h2></header>
+        <div class="prose">
+          <ul>
+            <li><b>Tasks.</b> Eight RoboDojo tasks fixed before any experiment: the five with the lowest best-entry score on the leaderboard of 2 November 2026, and three insertion tasks.</li>
+            <li><b>Benchmark.</b> RoboDojo simulation, bimanual ARX X5 with 6-DoF arms and parallel grippers at 25 Hz; three RGB cameras and proprioception.</li>
+            <li><b>Layouts.</b> Official seeds 0, 1, 2 with 55 layouts each (165 episodes; 188 for <code>fill_egg_holder</code>), none used to develop tools, weights or scripts.</li>
+            <li><b>Metric.</b> Native success on the first attempt, one episode per layout from the initial scene. Timeouts, refusals and episodes that fail at reset stay in the denominator.</li>
+            <li><b>Baselines.</b> Leaderboard best per task as of 2 Nov 2026 (VLA/WAM or agentic); Astra direct control (same VLM, only the base motion tool); tool-based harnesses Auriga (from its report) and PyRUA-Lean (leaderboard); π0.5 (leaderboard).</li>
+            <li><b>Implementation.</b> Base VLM: GPT-6 Astra, <code>xhigh</code> reasoning. Outer agent: Claude Opus 5.5, <code>high</code> reasoning. Router lists each stage's skills with preconditions and measured reliability; 𝒦₀ is one end-effector motion tool plus the camera images; H = 50, h = 5.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="limitations">
+        <header class="sh sh--sm"><div class="kicker">09</div><h2>Limitations</h2></header>
+        <div class="prose">
+          <ul>
+            <li>Harness² needs a task simulator and object CAD models.</li>
+            <li>Localizers are object-specific, and stages left to the VLM run at VLM speed — on <code>plug_in_charger</code> the final arm reset is still driven chunk by chunk.</li>
+            <li>Real-robot evaluation covers three tasks with ten trials each.</li>
+            <li>Category-level localizers, tools built from real data alone, and cross-task skill sharing are future work.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><span class="brand">Harness<sup>2</sup></span><span>Harness² project page · self-contained, no network requests.</span></footer>
+
+<script src="webpage/assets/js/data.js"></script>
+<script src="webpage/assets/js/site.js"></script>
+</body>
+</html>
