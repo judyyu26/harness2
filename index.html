@@ -392,7 +392,7 @@ th, td { padding: 10px 13px; }
 <div class="nav" id="nav"><div class="nav-in">
   <a class="brand" href="#hero">Harness<sup>2</sup></a>
   <div class="nav-links">
-    <a href="#glance">At a glance</a><a href="#overview">Video</a><a href="#results">SOTA</a><a href="#sim-videos">Simulation</a><a href="#real">Real robot</a><a href="#tools">Localizers</a><a href="#builds">Build speed</a><a href="#method">Method</a><a href="#analysis">Analysis</a>
+    <a href="#glance">At a glance</a><a href="#overview">Video</a><a href="#results">Benchmark</a><a href="#sim-videos">Simulation</a><a href="#tools">Localizers</a><a href="#real">Real robot</a><a href="#builds">Build speed</a><a href="#method">Method</a><a href="#analysis">Analysis</a>
   </div>
   <a class="nav-cta" href="#film">Watch the film</a>
 </div></div>
@@ -441,7 +441,7 @@ th, td { padding: 10px 13px; }
         <p class="tagline">Building Robotic Harness by VLM Harness for Fine-Grained Manipulation</p>
         <div class="btns">
           <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Film</a>
-          <a class="btn" href="#results">SOTA</a>
+          <a class="btn" href="#results">Benchmark</a>
           <a class="btn" href="#real">Real-robot trials</a>
         </div>
       </div>
@@ -571,7 +571,7 @@ th, td { padding: 10px 13px; }
       </div>
       <div class="btns g-btns">
         <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video overview</a>
-        <a class="btn" href="#results">Full SOTA comparison</a>
+        <a class="btn" href="#results">Full benchmark results</a>
         <a class="btn" href="#real">All 60 real-robot trials</a>
         <a class="btn" href="#sim-videos">Simulation rollouts</a>
       </div>
@@ -584,15 +584,15 @@ th, td { padding: 10px 13px; }
   <nav>
     <a href="#glance">Results at a glance</a>
     <a href="#overview">Video overview</a>
-    <a href="#results">SOTA</a>
+    <a href="#results">Benchmark</a>
     <a href="#per-seed" data-level="2">Per-seed results</a>
     <a href="#pack-random" data-level="2">Pack: random layouts</a>
     <a href="#sim-videos">Simulation</a>
-    <a href="#real">Real robot</a>
     <a href="#tools">Visual localizers</a>
     <a href="#kpnet-video" data-level="2">KPNet + PnP in action</a>
     <a href="#toolbox-video" data-level="2">SegNet + KPNet on the toolbox</a>
     <a href="#loc-compare" data-level="2">vs. generic perception</a>
+    <a href="#real">Real robot</a>
     <a href="#builds">Build speed</a>
     <a href="#method">Method</a>
     <a href="#failure-modes" data-level="2">Two failure modes</a>
@@ -629,7 +629,7 @@ th, td { padding: 10px 13px; }
 <section id="results" class="band light from-dark" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">01 · SOTA</div>
+      <div class="kicker">01 · RoboDojo benchmark</div>
       <h2>Best on every task</h2>
       <p class="lead">68.6% vs 38.5% for the best leaderboard entry per task — every official layout, first attempt.</p>
     </header>
@@ -699,63 +699,11 @@ th, td { padding: 10px 13px; }
   </div>
 </section>
 
-<!-- ============================================================ REAL -->
-<section id="real" class="band dark" data-nav="dark">
-  <div class="wrap">
-    <header class="sh">
-      <div class="kicker">03 · Real robot</div>
-      <h2>Zero-shot on real robots</h2>
-      <p class="lead">VLA skills and localizers trained only in simulation, deployed zero-shot on a real ARX X5 pair. Reference: π0.5 post-trained on 100 teleoperated demonstrations per task. All 60 trials uncut, failures included.</p>
-    </header>
-    <div class="real-top">
-      <div class="realbars reveal" id="realbars" aria-label="Real-robot success per task">
-        <div class="rb-h"><span><i style="background:var(--c-ours)"></i>Harness² · 0 real demos</span><span><i style="background:var(--c-pi)"></i>π0.5 · 100 teleoperated demos</span></div>
-        <div class="rb"><span class="rb-t"><code>plug_in_charger</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="90"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="20"></div></div></div><span class="rb-v"><b>9/10</b><br>2/10</span></div>
-        <div class="rb"><span class="rb-t"><code>insert_key</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="90"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="0"></div></div></div><span class="rb-v"><b>9/10</b><br>0/10</span></div>
-        <div class="rb"><span class="rb-t"><code>fill_egg_holder</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="50"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="50"></div></div></div><span class="rb-v"><b>5/10</b><br>5/10</span></div>
-      </div>
-      <div>
-        <div class="table-wrap reveal">
-          <table>
-            <thead><tr><th>Method</th><th>Real demos</th><th>Plug</th><th>Key</th><th>Egg</th></tr></thead>
-            <tbody>
-              <tr><td>π0.5, teleoperated data</td><td>100</td><td>2/10</td><td>0/10</td><td>5/10</td></tr>
-              <tr class="ours"><td>Harness² (Tab. 7)</td><td>0</td><td>9/10</td><td>9/10</td><td>5/10</td></tr>
-              <tr class="ours"><td>Harness², time per trial (Tab. 7)</td><td></td><td>100 s</td><td>137 s</td><td>219 s</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <p class="table-cap"><b>Real-robot success.</b> On the two tasks that need millimeter alignment after a handover, Harness² succeeds in 9/10 each, π0.5 with 100 demonstrations in 2/10 (<code>plug_in_charger</code>) and 0/10 (<code>insert_key</code>); on <code>fill_egg_holder</code> both reach 5/10. 95% Wilson intervals: 59.6–98.2 (9/10), 23.7–76.3 (5/10), 5.7–51.0 (2/10), 0–27.8 (0/10); Fisher exact test, Harness² vs. π0.5: p = 0.005 on Plug, p &lt; 10<sup>−3</sup> on Key.</p>
-    <div id="real-gallery" class="reveal"></div>
-
-    <figure class="wide reveal big-fig">
-      <div class="figure-frame"><img src="webpage/assets/img/stages.jpg" alt="Stage decomposition on the real robot for fill_egg_holder, plug_in_charger and insert_key." loading="lazy"></div>
-      <figcaption><span class="fig-label">Stages on the real robot.</span> Found by the outer agent in simulation and used unchanged; each row ends one stage. Click to enlarge.</figcaption>
-    </figure>
-
-    <div class="more-list">
-      <details class="more"><summary><span class="mt">The uncut trials of Tab. 7</span><span class="md">100 s, 137 s and 219 s, at real speed.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
-        <div class="uncut3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start;margin-bottom:28px">
-          <div class="screen"><span class="screen-tag"><code>plug_in_charger</code> · 100 s · 1×</span><video controls playsinline preload="none" poster="webpage/assets/poster/real_uncut_plug.jpg" src="webpage/assets/video/real_uncut/plug_uncut.mp4"></video></div>
-          <div class="screen"><span class="screen-tag"><code>insert_key</code> · 137 s · 1×</span><video controls playsinline preload="none" poster="webpage/assets/poster/real_uncut_key.jpg" src="webpage/assets/video/real_uncut/key_uncut.mp4"></video></div>
-          <div class="screen"><span class="screen-tag"><code>fill_egg_holder</code> · 219 s · 1×</span><video controls playsinline preload="none" poster="webpage/assets/poster/real_uncut_egg.jpg" src="webpage/assets/video/real_uncut/egg_uncut.mp4"></video></div>
-        </div>
-        <p class="table-cap">One uncut trial per task, played at real speed from a single camera; these are the times of Tab. 7. The 30 trials above can be played at 4× or at real speed (1×), with all three cameras.</p>
-      </div></details>
-      <details class="more"><summary><span class="mt">Speed on the real robot</span><span class="md">14.8×, 8.1× and 14.7× faster than estimated direct VLM control.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
-        <p><b>Speed on the real robot.</b> Direct VLM control was not run on the real robot; its time is estimated from our simulated episodes at one VLM call per 5 steps and ≈25 s per call (1475 s, 1110 s, 3225 s). In simulation, where the VLM still drives the final arm reset, the measured speed-up is 1.9× (Tab. 6).</p>
-      </div></details>
-    </div>
-  </div>
-</section>
-
 <!-- =========================================================== TOOLS -->
 <section id="tools" class="band light from-dark" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">04 · Visual localizers</div>
+      <div class="kicker">03 · Visual localizers</div>
       <h2>See the millimeter</h2>
       <p class="lead">0.5 mm median offset error; generic SAM3-based perception is off by 2–7 mm. Labels come from CAD keypoints and simulator poses — nothing is annotated.</p>
     </header>
@@ -806,6 +754,58 @@ th, td { padding: 10px 13px; }
           </table>
         </div>
         <p class="table-cap">On <code>fill_egg_holder</code>, a wrist KPNet locates the egg center to 0.51 mm median.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ REAL -->
+<section id="real" class="band dark from-light" data-nav="dark">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">04 · Real robot</div>
+      <h2>Zero-shot on real robots</h2>
+      <p class="lead">VLA skills and localizers trained only in simulation, deployed zero-shot on a real ARX X5 pair. Reference: π0.5 post-trained on 100 teleoperated demonstrations per task. All 60 trials uncut, failures included.</p>
+    </header>
+    <div class="real-top">
+      <div class="realbars reveal" id="realbars" aria-label="Real-robot success per task">
+        <div class="rb-h"><span><i style="background:var(--c-ours)"></i>Harness² · 0 real demos</span><span><i style="background:var(--c-pi)"></i>π0.5 · 100 teleoperated demos</span></div>
+        <div class="rb"><span class="rb-t"><code>plug_in_charger</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="90"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="20"></div></div></div><span class="rb-v"><b>9/10</b><br>2/10</span></div>
+        <div class="rb"><span class="rb-t"><code>insert_key</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="90"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="0"></div></div></div><span class="rb-v"><b>9/10</b><br>0/10</span></div>
+        <div class="rb"><span class="rb-t"><code>fill_egg_holder</code></span><div class="rb-bars"><div class="hbar__track"><div class="hbar__fill rb-ours" data-w="50"></div></div><div class="hbar__track"><div class="hbar__fill rb-pi" data-w="50"></div></div></div><span class="rb-v"><b>5/10</b><br>5/10</span></div>
+      </div>
+      <div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead><tr><th>Method</th><th>Real demos</th><th>Plug</th><th>Key</th><th>Egg</th></tr></thead>
+            <tbody>
+              <tr><td>π0.5, teleoperated data</td><td>100</td><td>2/10</td><td>0/10</td><td>5/10</td></tr>
+              <tr class="ours"><td>Harness² (Tab. 7)</td><td>0</td><td>9/10</td><td>9/10</td><td>5/10</td></tr>
+              <tr class="ours"><td>Harness², time per trial (Tab. 7)</td><td></td><td>100 s</td><td>137 s</td><td>219 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="table-cap"><b>Real-robot success.</b> On the two tasks that need millimeter alignment after a handover, Harness² succeeds in 9/10 each, π0.5 with 100 demonstrations in 2/10 (<code>plug_in_charger</code>) and 0/10 (<code>insert_key</code>); on <code>fill_egg_holder</code> both reach 5/10. 95% Wilson intervals: 59.6–98.2 (9/10), 23.7–76.3 (5/10), 5.7–51.0 (2/10), 0–27.8 (0/10); Fisher exact test, Harness² vs. π0.5: p = 0.005 on Plug, p &lt; 10<sup>−3</sup> on Key.</p>
+    <div id="real-gallery" class="reveal"></div>
+
+    <figure class="wide reveal big-fig">
+      <div class="figure-frame"><img src="webpage/assets/img/stages.jpg" alt="Stage decomposition on the real robot for fill_egg_holder, plug_in_charger and insert_key." loading="lazy"></div>
+      <figcaption><span class="fig-label">Stages on the real robot.</span> Found by the outer agent in simulation and used unchanged; each row ends one stage. Click to enlarge.</figcaption>
+    </figure>
+
+    <div class="more-list">
+      <details class="more"><summary><span class="mt">The uncut trials of Tab. 7</span><span class="md">100 s, 137 s and 219 s, at real speed.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in">
+        <div class="uncut3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start;margin-bottom:28px">
+          <div class="screen"><span class="screen-tag"><code>plug_in_charger</code> · 100 s · 1×</span><video controls playsinline preload="none" poster="webpage/assets/poster/real_uncut_plug.jpg" src="webpage/assets/video/real_uncut/plug_uncut.mp4"></video></div>
+          <div class="screen"><span class="screen-tag"><code>insert_key</code> · 137 s · 1×</span><video controls playsinline preload="none" poster="webpage/assets/poster/real_uncut_key.jpg" src="webpage/assets/video/real_uncut/key_uncut.mp4"></video></div>
+          <div class="screen"><span class="screen-tag"><code>fill_egg_holder</code> · 219 s · 1×</span><video controls playsinline preload="none" poster="webpage/assets/poster/real_uncut_egg.jpg" src="webpage/assets/video/real_uncut/egg_uncut.mp4"></video></div>
+        </div>
+        <p class="table-cap">One uncut trial per task, played at real speed from a single camera; these are the times of Tab. 7. The 30 trials above can be played at 4× or at real speed (1×), with all three cameras.</p>
+      </div></details>
+      <details class="more"><summary><span class="mt">Speed on the real robot</span><span class="md">14.8×, 8.1× and 14.7× faster than estimated direct VLM control.</span><span class="chev" aria-hidden="true"></span></summary><div class="more-in prose">
+        <p><b>Speed on the real robot.</b> Direct VLM control was not run on the real robot; its time is estimated from our simulated episodes at one VLM call per 5 steps and ≈25 s per call (1475 s, 1110 s, 3225 s). In simulation, where the VLM still drives the final arm reset, the measured speed-up is 1.9× (Tab. 6).</p>
       </div></details>
     </div>
   </div>
