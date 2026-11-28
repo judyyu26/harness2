@@ -1,4 +1,4 @@
-# Harness² project page
+# Harness² supplementary project page
 
 Open `index.html` in a browser (double-click works; no server needed). The page is self-contained:
 fonts, figures and videos are under `assets/` and it makes no network requests.
@@ -12,3 +12,7 @@ fonts, figures and videos are under `assets/` and it makes no network requests.
 
 Real-robot videos are shown at 4x speed and simulation videos at 1x (insert_key / insert_tubes at 0.5x),
 as marked on each player.
+
+Real-robot trials (Harness², 30) are also available at real speed in `assets/video/real_1x/`
+(re-encoded 2026-11-28 from `real_videos_30_20261121.zip`, 3cams.mp4 → 1280x320, every 30 fps frame kept,
+x264 crf 30); the real-robot player has a "Playback: 4× / 1× real time" switch (data.js `src1x`).

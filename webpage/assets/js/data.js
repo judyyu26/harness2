@@ -36,7 +36,7 @@ H2.simTasks = [
   {
     id: "plug", name: "Plug in Charger", task: "plug_in_charger", result: "161 / 165 (97.6%)", speed: "1× real time",
     instruction: "Pick up the charger, hand it over, and plug it into the power strip.",
-    desc: "Final configuration, re-recorded on 22 Nov by replaying the actions of the corresponding episodes of the full evaluation run step by step in the native simulator (arm states match the logged run exactly, and success is declared at the same step). π0.5 grasps, carries and hands over the charger; Astra aligns and inserts it with the KPNet offset tool. Same-side layouts first relocate the charger to the opposite side of the table.",
+    desc: "Episodes of the full evaluation run, replayed step by step. π0.5 grasps, carries and hands over; Astra aligns and inserts with KPNet.",
     clips: [
       simClip("plug_01_opposite_left-arm_far_s0L2", "s0 L2", "opposite side · left arm · far · success at step 254"),
       simClip("plug_02_opposite_right-arm_near_s0L6", "s0 L6", "opposite side · right arm · near · success at step 252"),
@@ -49,7 +49,7 @@ H2.simTasks = [
   {
     id: "key", name: "Insert Key", task: "insert_key", result: "157 / 165 (95.2%)", speed: "0.5× (slowed)",
     instruction: "Pick up the key, hand it over, insert it into the lock and turn it.",
-    desc: "Frozen configuration of the official run (157/165), re-run to record frames; all 12 recorded episodes succeed natively (two per seed for each key/lock arrangement). Official layouts always place key and lock on opposite sides (87 key-left, 78 key-right, 0 same-side). Played at 0.5× so the insertion is visible.",
+    desc: "Frozen configuration of the official run; all 12 recorded episodes succeed. Played at 0.5×.",
     clips: [
       simClip("insert_key_S0-L00", "s0 L0", "key left, lock right"),
       simClip("insert_key_S0-L01", "s0 L1", "key right, lock left"),
@@ -68,7 +68,7 @@ H2.simTasks = [
   {
     id: "tubes", name: "Insert Tubes", task: "insert_tubes", result: "157 / 165 (95.2%)", speed: "0.5× (slowed)",
     instruction: "Insert the three test tubes into the rack.",
-    desc: "Frozen configuration C, re-run to record frames; all 11 successful episodes of the 12 recorded are shown. Covers both “one tube left, two right” and “two left, one right”. Played at 0.5×.",
+    desc: "Frozen configuration; 11 of 12 recorded episodes succeed. Played at 0.5×.",
     clips: [
       simClip("insert_tubes_S0-L00", "s0 L0", "1 tube left, 2 right"),
       simClip("insert_tubes_S0-L04", "s0 L4", "2 tubes left, 1 right"),
@@ -86,7 +86,7 @@ H2.simTasks = [
   {
     id: "egg", name: "Fill Egg Holder", task: "fill_egg_holder", result: "92 / 188 (48.9%)", speed: "1× real time",
     instruction: "Move the four eggs from the basket into the egg holder.",
-    desc: "Final configuration, vision only (no ground truth), re-run in the native simulator; episodes that succeed within 720 steps. Each episode continues past the moment of success so that the arms are shown returning to their initial pose (the success condition already requires it; scoring is unaffected).",
+    desc: "Final configuration, vision only; episodes continue until the arms are back home.",
     clips: [
       simClip("egg_01_basket-left_eggs-square_s2L9", "s2 L9", "basket left · eggs in a square · success at step 579"),
       simClip("egg_02_basket-right_eggs-diamond_s2L16", "s2 L16", "basket right · eggs in a diamond · step 582"),
@@ -97,7 +97,7 @@ H2.simTasks = [
   {
     id: "toolbox", name: "Store Tools in Toolbox", task: "store_tools_in_toolbox", result: "131 / 165 (79.4%)", speed: "1× real time",
     instruction: "Put the hammer, wrench, pliers and tape measure into their slots in the toolbox.",
-    desc: "The configuration of the official 3-seed run (131/165), vision only: SegNet + in-hand KPNet + box pose, no ground truth. The arms alternate: left hand hammer → wrench, right hand tape measure → pliers.",
+    desc: "Configuration of the official run, vision only: SegNet + in-hand KPNet.",
     clips: [
       simClip("store_tools_01_box-left_s0L2", "s0 L2", "box on the left · success at step 639"),
       simClip("store_tools_02_box-center-far_tools-spread_s0L30", "s0 L30", "box centre-far · tools spread out · step 643"),
@@ -108,7 +108,7 @@ H2.simTasks = [
   {
     id: "pack", name: "Pack (base)", task: "pack_objects_into_boxes", result: "83 / 165 (50.3%)", speed: "1× real time",
     instruction: "Pack the four objects into the box.",
-    desc: "Base layouts, frozen configuration of the run in Tab. 2: 10 of 18 recorded episodes succeed, and all 10 are shown. Re-recorded on 22 Nov with every control step rendered.",
+    desc: "Base layouts, frozen configuration of Tab. 2.",
     clips: [
       simClip("pack_objects_into_box_S0-L16", "s0 L16", "box on the left"),
       simClip("pack_objects_into_box_S0-L21", "s0 L21", "box on the right"),
@@ -125,7 +125,7 @@ H2.simTasks = [
   {
     id: "packrand", name: "Pack (random)", task: "pack_objects_into_boxes, random layouts", result: "33 / 90 (36.7%)", speed: "1× real time",
     instruction: "Pack the four objects into the box.",
-    desc: "Official random layouts: object models never seen in training, different room colours and table/floor materials. Configuration of the random-layout run, frozen and re-recorded on 22 Nov with every control step rendered; 11 of the 17 finished recorded episodes succeed, and all 11 are shown.",
+    desc: "Random layouts: object models never seen in training.",
     clips: [
       simClip("pack_objects_into_box_random_S0-L01", "s0 L1", "unseen objects · blue room, box on the right"),
       simClip("pack_objects_into_box_random_S0-L11", "s0 L11", "unseen objects · red room, box on the right"),
@@ -143,7 +143,7 @@ H2.simTasks = [
   {
     id: "organize", name: "Organize Table", task: "organize_table", result: "78 / 165 (47.3%)", speed: "1× real time",
     instruction: "Put the mouse, the alarm clock and the figure in their places.",
-    desc: "Successful episodes of Astra with the built tool skills on official layouts (16–17 Nov), three per seed, chosen for the largest differences in where the mouse, clock and figure start; not the run of Tab. 2.",
+    desc: "Successful episodes on official layouts, three per seed.",
     clips: [
       simClip("organize_table_S0-L01", "s0 L1", "official layout"),
       simClip("organize_table_S0-L17", "s0 L17", "official layout"),
@@ -180,9 +180,10 @@ H2.toolLogs = {"plug_02_opposite_right-arm_near_s0L6_kpnet-pnp":{"frames":253,"f
 
 /* --------------------------------------------------------- real robot */
 const REAL = "webpage/assets/video/real/";
+const REAL1X = "webpage/assets/video/real_1x/";  /* same 30 trials at real speed, every 30 fps frame of the recording */
 function trial(task, res, n, layout, secs, note) {
   const id = `${task}_${res}_${n}`;
-  return { id, ok: res === "success", n, layout, secs, note, src: REAL + id + ".mp4", poster: PST + "real_" + id + ".jpg" };
+  return { id, ok: res === "success", n, layout, secs, note, src: REAL + id + ".mp4", src1x: REAL1X + id + ".mp4", poster: PST + "real_" + id + ".jpg" };
 }
 H2.realTasks = [
   {
@@ -245,7 +246,7 @@ H2.chains = {
       { id: "S3", name: "handover_charger", tags: [["vla", "π0.5"]], text: "Bimanual handover. In the takeover probe the student matches the teacher here (20/28 with an earlier student, 28/28 after DAgger and full-range layouts)." },
       { id: "S4", name: "measure → align", tags: [["vlm", "Astra"], ["loc", "KPNet + PnP"]], text: "Perception-limited: the plug must be aligned within ~2 mm and 3°. Astra calls measure_plug_offset, which runs KPNet on the wrist image of the receiving arm, recovers both poses by PnP, and returns the plug-to-outlet offset (median error 0.5 mm over 1174 frames). Astra moves by the reading and measures again." },
       { id: "S5", name: "insert", tags: [["vlm", "Astra"], ["loc", "KPNet + PnP"]], text: "Astra descends once the measured offset is inside the funnel. Without the localizer the student aligns by itself and reaches only 4–9 mm: 2/15 vs. 15/15 on the same layouts (Tab. 3)." },
-      { id: "S6", name: "release → reset", tags: [["vlm", "Astra"]], text: "Astra releases the charger and resets the arms, chunk by chunk. This is the slowest part of a simulated episode (28 chunks, 756 s), and removing the arm-reset note from the task notes drops success from 53 to 38 of 55 layouts." },
+      { id: "S6", name: "release → reset", tags: [["vlm", "Astra"]], text: "Astra releases the charger and resets the arms, chunk by chunk. This is the slowest part of a simulated episode (28 chunks, 756 s)." },
     ],
     note: "S4–S6 are performed by Astra with the KPNet offset tool. The guarded visual servo runs as a script on insert_key and insert_tubes.",
   },
@@ -264,16 +265,17 @@ H2.chains = {
 
 /* ------------------------------------- real robot: pi0.5 baseline (Supp. Sec. G)
    pi0.5 post-trained on 100 teleoperated demonstrations per task, same setup, 10 trials per task,
-   in recording order. Success counts follow Supp. Tab. 21; single trials are not labeled. */
+   in recording order. Success counts follow Supp. Tab. 21; per-trial labels read from the final frame
+   (egg: four eggs in the holder; key: 0/10, all failures; plug: unlabeled until confirmed). */
 const P05 = "webpage/assets/video/real_pi05/";
-function ptrials(task, secs) {
+function ptrials(task, secs, oks) {
   return secs.map((sec, i) => {
     const n = String(i + 1).padStart(2, "0"), id = `${task}_trial_${n}`;
-    return { id, ok: null, n, layout: "", secs: sec, note: "", src: P05 + id + ".mp4", poster: PST + "pi05_" + id + ".jpg" };
+    return { id, ok: oks ? oks[i] : null, n, layout: "", secs: sec, note: "", src: P05 + id + ".mp4", poster: PST + "pi05_" + id + ".jpg" };
   });
 }
 H2.pi05Tasks = [
   { id: "plug", name: "Plug in Charger", result: "2 / 10", trials: ptrials("plug", [205, 273, 282, 348, 262, 496, 835, 401, 265, 263]) },
-  { id: "key", name: "Insert Key", result: "0 / 10", trials: ptrials("key", [207, 191, 166, 152, 436, 607, 135, 192, 187, 266]) },
-  { id: "egg", name: "Fill Egg Holder", result: "5 / 10", trials: ptrials("egg", [154, 165, 280, 565, 194, 760, 922, 210, 229, 407]) },
+  { id: "key", name: "Insert Key", result: "0 / 10", trials: ptrials("key", [207, 191, 166, 152, 436, 607, 135, 192, 187, 266], Array(10).fill(false)) },
+  { id: "egg", name: "Fill Egg Holder", result: "5 / 10", trials: ptrials("egg", [154, 165, 280, 565, 194, 760, 922, 210, 229, 407], [false, false, false, true, true, false, true, false, true, true]) },
 ];

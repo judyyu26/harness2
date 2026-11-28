@@ -462,12 +462,14 @@
       ours: { label: "Harness² (ours) · 0 real demos", speed: "4× speed", tasks: H2.realTasks, ours: true },
       pi05: { label: "π0.5 · 100 teleoperated demos", speed: "8× speed", tasks: H2.pi05Tasks, ours: false },
     };
-    let method = "ours", taskIdx = 0;
+    let method = "ours", taskIdx = 0, speed = "4x", cur = null;
     const mWrap = el("div", { class: "pills" });
     const tWrap = el("div", { class: "pills" });
+    const sWrap = el("div", { class: "pills" });
     const g1 = el("div", { class: "pill-group" }); g1.append(el("div", { class: "pill-group__label" }, "Method · real ARX X5 pair"), mWrap);
     const g2 = el("div", { class: "pill-group" }); g2.append(el("div", { class: "pill-group__label" }, "Task"), tWrap);
-    realHost.append(g1, g2);
+    const g3 = el("div", { class: "pill-group" }); g3.append(el("div", { class: "pill-group__label" }, "Playback"), sWrap);
+    realHost.append(g1, g2, g3);
     const playerHost = el("div");
     realHost.appendChild(playerHost);
     const player = Player(playerHost);
@@ -476,12 +478,14 @@
     realHost.append(thumbs, desc);
     const showTrial = (task, tr, btn) => {
       const M = METHODS[method];
+      const rt = M.ours && speed === "1x" && tr.src1x;
+      cur = { task, tr, btn };
       press(thumbs, btn);
       player.load({
-        src: tr.src, poster: tr.poster,
+        src: rt ? tr.src1x : tr.src, poster: tr.poster,
         title: `${M.ours ? "Harness²" : "π0.5 (teleop)"} · ${task.name} · ${tr.ok == null ? "trial" : tr.ok ? "success" : "failure"} ${tr.n}`,
         note: `${tr.layout ? "layout " + tr.layout + " · " : ""}uncut trial · head | left wrist | right wrist`,
-        badges: [{ text: M.speed, cls: "badge--speed" }].concat(tr.ok == null ? [] : [{ text: tr.ok ? "success" : "failure", cls: tr.ok ? "badge--ok" : "badge--fail" }]),
+        badges: [{ text: rt ? "1× real time" : M.speed, cls: "badge--speed" }].concat(tr.ok == null ? [] : [{ text: tr.ok ? "success" : "failure", cls: tr.ok ? "badge--ok" : "badge--fail" }]),
       });
       const head = M.ours
         ? `<b>Harness², ${task.name}</b>: ${task.result} successes, ${task.time} per trial (Tab. 7); VLA skills and keypoint localizers trained only in simulation. ${task.rule}`
@@ -489,6 +493,7 @@
       desc.innerHTML = head + (tr.note ? `<br><b>This trial:</b> ${tr.note}` : "");
     };
     const showTask = () => {
+      g3.hidden = !METHODS[method].ours;
       const task = METHODS[method].tasks[taskIdx];
       thumbs.innerHTML = "";
       task.trials.forEach((tr, i) => {
@@ -509,6 +514,14 @@
       b.addEventListener("click", () => { press(tWrap, b); taskIdx = i; showTask(); });
       tWrap.appendChild(b);
     });
+    [["4x", "4× · all three cameras"], ["1x", "1× real time · all three cameras"]].forEach(([k, lab], i) => {
+      const b = pillButton(lab, i === 0);
+      b.addEventListener("click", () => {
+        press(sWrap, b); speed = k;
+        if (cur) showTrial(cur.task, cur.tr, cur.btn);
+      });
+      sWrap.appendChild(b);
+    });
     showTask();
   }
 
@@ -528,8 +541,7 @@
       readout.appendChild(c);
       cells[k] = $(".readout__v", c);
     });
-    const legend = el("div", { class: "gallery__desc" },
-      "Overlay, computed every frame with the deployed tool code: cyan dots are plug keypoints, orange dots power-strip keypoints, the magenta box the plug pose from PnP, the orange line the fitted strip, the green cross the target outlet, and the arrow the remaining offset. A yellow frame marks the steps at which Astra actually called <code>measure_plug_offset</code>; the readout below replays what was returned to Astra at that call. Marks on the progress bar: <span style=\"color:#3f8a63\">■</span> valid reading, <span style=\"color:#c4453a\">■</span> invalid (too few strip keypoints visible in the wrist image).");
+    const legend = el("div", { class: "gallery__desc" }, "Cyan: plug keypoints · orange: strip keypoints · magenta: PnP plug pose · green +: target outlet · arrow: remaining offset. Yellow frame and bar marks: calls of <code>measure_plug_offset</code> (<span style=\"color:#3f8a63\">■</span> valid, <span style=\"color:#c4453a\">■</span> invalid).");
     toolHost.append(stagebar, readout, legend);
 
     const STAGE_COL = { grasp_charger: "var(--inner)", carry_to_handover: "#7a6fc0", handover_charger: "#9187cf", relocate_charger: "#a59bd8", astra: "var(--outer)" };
