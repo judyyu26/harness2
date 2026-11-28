@@ -392,7 +392,7 @@ th, td { padding: 10px 13px; }
 <div class="nav" id="nav"><div class="nav-in">
   <a class="brand" href="#hero">Harness<sup>2</sup></a>
   <div class="nav-links">
-    <a href="#glance">At a glance</a><a href="#overview">Video</a><a href="#results">Simulation</a><a href="#real">Real robot</a><a href="#tools">Localizers</a><a href="#builds">Agent builds</a><a href="#method">Method</a><a href="#analysis">Analysis</a>
+    <a href="#glance">At a glance</a><a href="#overview">Video</a><a href="#results">Benchmark</a><a href="#real">Real robot</a><a href="#sim-videos">Simulation</a><a href="#tools">Localizers</a><a href="#builds">Agent builds</a><a href="#method">Method</a><a href="#analysis">Analysis</a>
   </div>
   <a class="nav-cta" href="#film">Watch the film</a>
 </div></div>
@@ -441,7 +441,7 @@ th, td { padding: 10px 13px; }
         <p class="tagline">Building Robotic Harness by VLM Harness for Fine-Grained Manipulation</p>
         <div class="btns">
           <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Film</a>
-          <a class="btn" href="#results">Simulation</a>
+          <a class="btn" href="#results">Benchmark</a>
           <a class="btn" href="#real">Real-robot trials</a>
         </div>
       </div>
@@ -571,7 +571,7 @@ th, td { padding: 10px 13px; }
       </div>
       <div class="btns g-btns">
         <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video overview</a>
-        <a class="btn" href="#results">All simulation results</a>
+        <a class="btn" href="#results">Full benchmark results</a>
         <a class="btn" href="#real">All 60 real-robot trials</a>
         <a class="btn" href="#sim-videos">Simulation rollouts</a>
       </div>
@@ -584,11 +584,11 @@ th, td { padding: 10px 13px; }
   <nav>
     <a href="#glance">Results at a glance</a>
     <a href="#overview">Video overview</a>
-    <a href="#results">Simulation</a>
+    <a href="#results">Benchmark</a>
     <a href="#per-seed" data-level="2">Per-seed results</a>
     <a href="#pack-random" data-level="2">Pack: random layouts</a>
-    <a href="#sim-videos" data-level="2">Rollouts</a>
     <a href="#real">Real robot</a>
+    <a href="#sim-videos">Simulation</a>
     <a href="#tools">Visual localizers</a>
     <a href="#kpnet-video" data-level="2">KPNet + PnP in action</a>
     <a href="#toolbox-video" data-level="2">SegNet + KPNet on the toolbox</a>
@@ -629,7 +629,7 @@ th, td { padding: 10px 13px; }
 <section id="results" class="band light from-dark" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">01 · Simulation</div>
+      <div class="kicker">01 · Benchmark</div>
       <h2>Best on every task</h2>
       <p class="lead">68.6% vs 38.5% for the best leaderboard entry per task — every official layout, first attempt.</p>
     </header>
@@ -687,20 +687,8 @@ th, td { padding: 10px 13px; }
   </div>
 </section>
 
-<!-- ====================================================== SIM VIDEOS -->
-<section id="sim-videos" class="band dark from-light" data-nav="dark">
-  <div class="wrap">
-    <header class="sh">
-      <div class="kicker">01 · Simulation</div>
-      <h2>Rollouts on official layouts</h2>
-      <p class="lead">Successful episodes on official layouts — head, left-wrist and right-wrist cameras.</p>
-    </header>
-    <div id="sim-gallery" class="reveal"></div>
-  </div>
-</section>
-
 <!-- ============================================================ REAL -->
-<section id="real" class="band dark" data-nav="dark">
+<section id="real" class="band dark from-light" data-nav="dark">
   <div class="wrap">
     <header class="sh">
       <div class="kicker">02 · Real robot</div>
@@ -751,11 +739,23 @@ th, td { padding: 10px 13px; }
   </div>
 </section>
 
+<!-- ====================================================== SIM VIDEOS -->
+<section id="sim-videos" class="band dark" data-nav="dark">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">03 · Simulation</div>
+      <h2>Rollouts on official layouts</h2>
+      <p class="lead">Successful episodes on official layouts — head, left-wrist and right-wrist cameras.</p>
+    </header>
+    <div id="sim-gallery" class="reveal"></div>
+  </div>
+</section>
+
 <!-- =========================================================== TOOLS -->
 <section id="tools" class="band light from-dark" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">03 · Visual localizers</div>
+      <div class="kicker">04 · Visual localizers</div>
       <h2>See the millimeter</h2>
       <p class="lead">0.5 mm median offset error; generic SAM3-based perception is off by 2–7 mm. Labels come from CAD keypoints and simulator poses — nothing is annotated.</p>
     </header>
@@ -815,7 +815,7 @@ th, td { padding: 10px 13px; }
 <section id="builds" class="band light from-dark" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">04 · Agent builds</div>
+      <div class="kicker">05 · Agent builds</div>
       <h2>Built by the agent, in hours</h2>
       <p class="lead">An unmodified coding agent plus a plain-text method note. No code, checkpoint or tool is given: the agent writes or trains every component.</p>
     </header>
@@ -866,7 +866,7 @@ th, td { padding: 10px 13px; }
 <section id="method" class="band light" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">05 · Method</div>
+      <div class="kicker">06 · Method</div>
       <h2>A harness that builds a harness</h2>
       <p class="lead">The <strong>inner harness</strong> is what gets deployed: a frozen VLM (Astra) that calls a skill for each stage and checks the outcome in new images. The <strong>outer harness</strong>, a coding agent (Claude), builds it in simulation: <em>roll out</em>, <em>localize</em> the first failing stage, <em>revise</em> that stage in code or in weights.</p>
     </header>
@@ -966,7 +966,7 @@ th, td { padding: 10px 13px; }
 <section id="analysis" class="band light" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">06 · Analysis</div>
+      <div class="kicker">07 · Analysis</div>
       <h2>Analysis</h2>
     </header>
     <h3 style="margin-top:0">Takeover probe: control-limited vs. perception-limited</h3>
@@ -999,7 +999,7 @@ th, td { padding: 10px 13px; }
 <section id="build" class="band light" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">07 · Training the tools</div>
+      <div class="kicker">08 · Training the tools</div>
       <h2>Training the tools</h2>
       <p class="lead">Every skill in weights is trained by the outer agent and accepted only when its stage passes the gate.</p>
     </header>
@@ -1046,7 +1046,7 @@ th, td { padding: 10px 13px; }
   <div class="wrap">
     <div class="two-col">
       <div>
-        <header class="sh sh--sm"><div class="kicker">08</div><h2>Evaluation protocol</h2></header>
+        <header class="sh sh--sm"><div class="kicker">09</div><h2>Evaluation protocol</h2></header>
         <div class="prose">
           <ul>
             <li><b>Tasks.</b> Eight RoboDojo tasks fixed in advance: the five hardest on the leaderboard of 2 Nov 2026 and three insertion tasks.</li>
@@ -1057,7 +1057,7 @@ th, td { padding: 10px 13px; }
         </div>
       </div>
       <div id="limitations">
-        <header class="sh sh--sm"><div class="kicker">09</div><h2>Limitations</h2></header>
+        <header class="sh sh--sm"><div class="kicker">10</div><h2>Limitations</h2></header>
         <div class="prose">
           <ul>
             <li>Needs a task simulator and object CAD models.</li>
