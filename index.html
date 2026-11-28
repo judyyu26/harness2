@@ -392,7 +392,7 @@ th, td { padding: 10px 13px; }
 <div class="nav" id="nav"><div class="nav-in">
   <a class="brand" href="#hero">Harness<sup>2</sup></a>
   <div class="nav-links">
-    <a href="#glance">At a glance</a><a href="#overview">Video</a><a href="#results">SOTA</a><a href="#real">Real robot</a><a href="#sim-videos">Simulation</a><a href="#tools">Localizers</a><a href="#builds">Agent builds</a><a href="#method">Method</a><a href="#analysis">Analysis</a>
+    <a href="#glance">At a glance</a><a href="#overview">Video</a><a href="#results">SOTA</a><a href="#sim-videos">Simulation</a><a href="#real">Real robot</a><a href="#tools">Localizers</a><a href="#builds">Build speed</a><a href="#method">Method</a><a href="#analysis">Analysis</a>
   </div>
   <a class="nav-cta" href="#film">Watch the film</a>
 </div></div>
@@ -587,13 +587,13 @@ th, td { padding: 10px 13px; }
     <a href="#results">SOTA</a>
     <a href="#per-seed" data-level="2">Per-seed results</a>
     <a href="#pack-random" data-level="2">Pack: random layouts</a>
-    <a href="#real">Real robot</a>
     <a href="#sim-videos">Simulation</a>
+    <a href="#real">Real robot</a>
     <a href="#tools">Visual localizers</a>
     <a href="#kpnet-video" data-level="2">KPNet + PnP in action</a>
     <a href="#toolbox-video" data-level="2">SegNet + KPNet on the toolbox</a>
     <a href="#loc-compare" data-level="2">vs. generic perception</a>
-    <a href="#builds">Agent builds</a>
+    <a href="#builds">Build speed</a>
     <a href="#method">Method</a>
     <a href="#failure-modes" data-level="2">Two failure modes</a>
     <a href="#inner" data-level="2">Inner harness</a>
@@ -687,11 +687,23 @@ th, td { padding: 10px 13px; }
   </div>
 </section>
 
-<!-- ============================================================ REAL -->
-<section id="real" class="band dark from-light" data-nav="dark">
+<!-- ====================================================== SIM VIDEOS -->
+<section id="sim-videos" class="band dark from-light" data-nav="dark">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">02 · Real robot</div>
+      <div class="kicker">02 · Simulation</div>
+      <h2>Rollouts on official layouts</h2>
+      <p class="lead">Successful episodes on official layouts — head, left-wrist and right-wrist cameras.</p>
+    </header>
+    <div id="sim-gallery" class="reveal"></div>
+  </div>
+</section>
+
+<!-- ============================================================ REAL -->
+<section id="real" class="band dark" data-nav="dark">
+  <div class="wrap">
+    <header class="sh">
+      <div class="kicker">03 · Real robot</div>
       <h2>Zero-shot on real robots</h2>
       <p class="lead">VLA skills and localizers trained only in simulation, deployed zero-shot on a real ARX X5 pair. Reference: π0.5 post-trained on 100 teleoperated demonstrations per task. All 60 trials uncut, failures included.</p>
     </header>
@@ -736,18 +748,6 @@ th, td { padding: 10px 13px; }
         <p><b>Speed on the real robot.</b> Direct VLM control was not run on the real robot; its time is estimated from our simulated episodes at one VLM call per 5 steps and ≈25 s per call (1475 s, 1110 s, 3225 s). In simulation, where the VLM still drives the final arm reset, the measured speed-up is 1.9× (Tab. 6).</p>
       </div></details>
     </div>
-  </div>
-</section>
-
-<!-- ====================================================== SIM VIDEOS -->
-<section id="sim-videos" class="band dark" data-nav="dark">
-  <div class="wrap">
-    <header class="sh">
-      <div class="kicker">03 · Simulation</div>
-      <h2>Rollouts on official layouts</h2>
-      <p class="lead">Successful episodes on official layouts — head, left-wrist and right-wrist cameras.</p>
-    </header>
-    <div id="sim-gallery" class="reveal"></div>
   </div>
 </section>
 
@@ -815,7 +815,7 @@ th, td { padding: 10px 13px; }
 <section id="builds" class="band light from-dark" data-nav="light">
   <div class="wrap">
     <header class="sh">
-      <div class="kicker">05 · Agent builds</div>
+      <div class="kicker">05 · Build speed</div>
       <h2>Built by the agent, in hours</h2>
       <p class="lead">An unmodified coding agent plus a plain-text method note. No code, checkpoint or tool is given: the agent writes or trains every component.</p>
     </header>
