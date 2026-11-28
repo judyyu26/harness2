@@ -353,6 +353,36 @@ th, td { padding: 10px 13px; }
   .hero--big .rc-t i { height: 12px; } .hero--big .rc-t i.d { height: 8px; }
 }
 @media (max-width: 980px) and (max-height: 760px) { .hero--big .beat p:not(.bh) { display: none; } }
+
+/* page 1: the cover claim, centred, text only */
+.hero--big .beat--claim { left: var(--gx); right: var(--gx); width: auto; max-width: 1240px; margin: 0 auto; text-align: center; }
+.hero--big .beat--claim::before { inset: -120px -60px; background: radial-gradient(60% 60% at 50% 50%, rgba(8,11,16,.85), rgba(8,11,16,.45) 60%, transparent 100%); }
+.hero--big .beat.beat--claim p.g-h { margin: 0; color: var(--snow); font: 700 clamp(40px, 4.4vw, 68px)/1.12 var(--display); letter-spacing: -.035em; text-shadow: 0 2px 30px rgba(8,11,16,.8); }
+.hero--big .beat.beat--claim p.g-h b { color: var(--accent); }
+.hero--big .beat.beat--claim p.g-h s { text-decoration: none; color: rgba(238,241,245,.55); }
+.hero--big .beat.beat--claim p.g-sub { margin: 28px auto 0; max-width: 980px; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.55; color: rgba(238,241,245,.82); }
+.hero--big .beat.beat--claim p.g-sub em { font-style: normal; font-weight: 700; color: var(--accent); }
+/* pages 2-4: the wording of the three result boxes, large */
+.hero--big .beat--box { display: flex; flex-direction: column; gap: 14px; }
+.hero--big .beat.beat--box p.bx-k { margin: 0; font: 800 clamp(34px, 3.4vw, 52px)/1.05 var(--display); letter-spacing: -.025em; color: var(--accent); }
+.hero--big .beat--box .gp-big { font-size: clamp(104px, 11vw, 176px); line-height: .9; }
+.hero--big .beat--box .gp-big small { font-size: clamp(28px, 2.8vw, 42px); }
+.hero--big .beat.beat--box p.bx-t { margin: 0; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.38; color: rgba(238,241,245,.9); text-shadow: 0 1px 16px rgba(8,11,16,.9); }
+.hero--big .beat.beat--box p.bx-t b, .hero--big .beat.beat--box p.bx-f b { color: var(--accent); }
+.hero--big .beat.beat--box p.bx-f { margin: 2px 0 0; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; color: rgba(238,241,245,.68); }
+@media (max-width: 980px) {
+  .hero--big .beat--claim { top: 50%; bottom: auto; transform: translateY(calc(-50% + 18px)); }
+  .hero--big .beat--claim.on { transform: translateY(-50%); }
+  .hero--big .beat.beat--claim p.g-h { font-size: clamp(30px, 8vw, 44px); }
+  .hero--big .beat.beat--claim p.g-sub { font-size: 16px; margin-top: 18px; }
+  .hero--big .beat--box { gap: 6px; }
+  .hero--big .beat.beat--box p.bx-k { font-size: 26px; }
+  .hero--big .beat--box .gp-big { font-size: 64px; }
+  .hero--big .beat--box .gp-big small { font-size: 22px; }
+  .hero--big .beat.beat--box p.bx-t { font-size: 16px; }
+  .hero--big .beat.beat--box p.bx-f { font-size: 13.5px; }
+}
+@media (max-width: 980px) and (max-height: 760px) { .hero--big .beat.beat--box p.bx-f { display: none; } }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Ctext x='5' y='23' font-family='Arial' font-weight='700' font-size='19' fill='%23eef1f5'%3EH%3C/text%3E%3Ctext x='20' y='14' font-family='Arial' font-weight='700' font-size='11' fill='%23f2a81e'%3E2%3C/text%3E%3C/svg%3E">
 </head>
@@ -376,25 +406,9 @@ th, td { padding: 10px 13px; }
     </div>
 
     <!-- pages: shown for scroll progress in [data-a, data-b) -->
-    <div class="layer" data-a="0.07" data-b="0.3" data-k="sr">
-      <div class="stage-box">
-        <div class="panel sr" id="sr">
-          <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="mean">Mean of 8 tasks</button><button type="button" aria-pressed="false" data-v="task">Per task</button></div>
-          <div class="sr-mean">
-            <div class="srb ours"><span class="srb-n">Harness² <em>ours</em></span><span class="srb-t"><i data-v="68.6"></i></span><b>68.6</b></div>
-            <div class="srb"><span class="srb-n">Best leaderboard entry <em>per task</em></span><span class="srb-t"><i data-v="38.5"></i></span><b>38.5</b></div>
-            <div class="srb"><span class="srb-n">Pure VLA <em>π0.5</em></span><span class="srb-t"><i data-v="0.8"></i></span><b>0.8</b></div>
-            <div class="srb"><span class="srb-n">Same VLM <em>without our tools</em></span><span class="srb-t"><i data-v="0"></i></span><b>0.0</b></div>
-            <div class="sr-foot">Mean first-attempt success (%) on all 1,343 official RoboDojo episodes</div>
-          </div>
-          <div class="sr-task" id="endbars-rows" hidden></div>
-        </div>
-      </div>
-    </div>
     <div class="layer" data-a="0.3" data-b="0.53" data-k="sota">
       <div class="stage-box">
         <div class="panel hx">
-          <div class="hx-big"><b class="gp-big">1.8<i>×</i></b><span>the best leaderboard entry per task, on average</span></div>
           <div class="gp-chips"><span><b>8.2×</b>Egg</span><span><b>7.9×</b>Toolbox</span><span><b>3.0×</b>Key</span><span><b>2.3×</b>hardest five</span></div>
           <div class="hx-foot">Ratio of first-attempt success to the best leaderboard entry on each task (2 Nov 2026).</div>
         </div>
@@ -403,7 +417,6 @@ th, td { padding: 10px 13px; }
     <div class="layer" data-a="0.53" data-b="0.76" data-k="real">
       <div class="stage-box">
         <div class="panel hx">
-          <div class="hx-big"><b class="gp-big">0<small>real demos</small></b><span>trained only in simulation</span></div>
           <div class="gs"><div class="gs-leg"><span><i class="s"></i>simulation</span><span><i class="r"></i>real robot, 10 trials</span></div><div class="gs-row"><span class="gs-n">Plug</span><span class="gs-bars"><i class="s" style="width:97.6%"></i><i class="r" style="width:90%"></i></span><span class="gs-v"><b>97.6%</b> → <b class="r">9/10</b></span></div><div class="gs-row"><span class="gs-n">Key</span><span class="gs-bars"><i class="s" style="width:95.2%"></i><i class="r" style="width:90%"></i></span><span class="gs-v"><b>95.2%</b> → <b class="r">9/10</b></span></div><div class="gs-row"><span class="gs-n">Egg</span><span class="gs-bars"><i class="s" style="width:48.9%"></i><i class="r" style="width:50%"></i></span><span class="gs-v"><b>48.9%</b> → <b class="r">5/10</b></span></div></div>
           <div class="vs"><div><b>23<small>/30</small></b><span>Harness² · 0 real demos</span></div><div class="vs-x">vs</div><div class="dim"><b>7<small>/30</small></b><span>π0.5 · 100 real demos per task</span></div></div>
         </div>
@@ -412,7 +425,6 @@ th, td { padding: 10px 13px; }
     <div class="layer" data-a="0.76" data-b="1.01" data-k="speed">
       <div class="stage-box">
         <div class="panel race" id="race">
-          <div class="hx-big"><b class="gp-big">≈10<i>×</i></b><span>faster than direct VLM control on the real robot</span></div>
           <div class="race-h"><span>Real robot · time per trial</span><span><i class="o"></i>Harness², measured <i class="d"></i>Direct VLM control, estimated</span></div>
           <div class="rc" data-o="100" data-d="1475"><span class="rc-n"><code>plug_in_charger</code><small><em>100 s</em> vs ≈25 min</small></span><span class="rc-t"><i class="o"></i><i class="d"></i></span><b>14.8×</b></div>
           <div class="rc" data-o="137" data-d="1110"><span class="rc-n"><code>insert_key</code><small><em>137 s</em> vs ≈18 min</small></span><span class="rc-t"><i class="o"></i><i class="d"></i></span><b>8.1×</b></div>
@@ -435,10 +447,10 @@ th, td { padding: 10px 13px; }
       </div>
       <div class="scrollcue" id="cue">Scroll<span></span></div>
 
-      <div class="beat" data-a="0.07" data-b="0.3"><div class="k">Simulation · eight RoboDojo tasks</div><p class="bh">Best on <b>all 8</b> fine-grained RoboDojo tasks:<br><b>68.6%</b> vs <s>38.5%</s> for the state of the art.</p><p><em>+30.1 points · 1.8×</em> the best leaderboard entry per task, in mean first-attempt success on all 1,343 official episodes. A pure VLA (π0.5) reaches 0.8%; the same VLM without our tools, 0%.</p></div>
-      <div class="beat" data-a="0.3" data-b="0.53"><div class="k">Beats SOTA</div><p class="bh"><b>1.8×</b> the best leaderboard entry per task — and best on <b>all 8</b> tasks.</p><p>Largest margins on the hardest tasks: 8.2× on <code>fill_egg_holder</code>, 7.9× on <code>store_tools_in_toolbox</code>, 3.0× on <code>insert_key</code>.</p></div>
-      <div class="beat" data-a="0.53" data-b="0.76"><div class="k">Zero-shot</div><p class="bh"><b>0 real demos.</b> Real-robot success tracks simulation.</p><p>Trained only in simulation. π0.5 with 100 real demos per task: 7/30 · Harness²: <b>23/30</b>.</p></div>
-      <div class="beat" data-a="0.76" data-b="1.01"><div class="k">Fast deployment</div><p class="bh"><b>≈10×</b> faster than direct VLM control — minutes become seconds.</p><p>The VLM only decides; skills act at the 25 Hz control rate.</p></div>
+      <div class="beat beat--claim" data-a="0.07" data-b="0.3"><p class="g-h">Best on <b>all 8</b> fine-grained RoboDojo tasks:<br><b>68.6%</b> vs <s>38.5%</s> for the state of the art.</p><p class="g-sub"><em>+30.1 points · 1.8×</em> the best leaderboard entry per task, in mean first-attempt success on all 1,343 official episodes. A pure VLA (π0.5) reaches 0.8%; the same VLM without our tools, 0%.</p></div>
+      <div class="beat beat--box" data-a="0.3" data-b="0.53"><p class="bx-k">Beats SOTA</p><b class="gp-big">1.8<i>×</i></b><p class="bx-t">the best leaderboard entry per task, on average — and best on <b>all 8</b> tasks</p></div>
+      <div class="beat beat--box" data-a="0.53" data-b="0.76"><p class="bx-k">Zero-shot</p><b class="gp-big">0<small>real demos</small></b><p class="bx-t">Trained only in simulation — real-robot success <b>tracks simulation</b></p><p class="bx-f">π0.5 with 100 real demos per task: 7/30 · Harness²: <b>23/30</b></p></div>
+      <div class="beat beat--box" data-a="0.76" data-b="1.01"><p class="bx-k">Fast deployment</p><b class="gp-big">≈10<i>×</i></b><p class="bx-t">faster than direct VLM control on the real robot — <b>minutes become seconds</b></p><p class="bx-f">The VLM only decides; skills act at the 25 Hz control rate.</p></div>
 
       <nav class="rail" id="rail" aria-label="Story">
         <a href="#hero" data-a="0" data-b="0.07">Harness²</a>
