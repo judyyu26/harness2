@@ -261,6 +261,89 @@ th, td { padding: 10px 13px; }
 .bc--light .bc-lab { fill: var(--ink); }
 .bc--light .bc-lab--k { fill: #c0730a; }
 .bcl-cap { margin: 12px 0 0; max-width: none; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); }
+
+/* ---- cover deck: claim + three pillars as large pages ---- */
+.g-deck { position: relative; margin: 46px auto 0; max-width: 1184px; }
+.gd-view { overflow: hidden; border-radius: 28px; border: 1px solid rgba(242,168,30,.42); background: linear-gradient(160deg, rgba(242,168,30,.14), rgba(242,168,30,.03) 55%, rgba(8,11,16,.35)); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); touch-action: pan-y; }
+.gd-track { display: flex; transition: transform .7s cubic-bezier(.22,.8,.24,1); will-change: transform; }
+.gd-track.drag { transition: none; }
+.gd-slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; min-height: clamp(440px, 52vh, 560px); padding: clamp(32px, 4.4vw, 60px) clamp(26px, 4.8vw, 68px); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+.gd-slide > div { min-width: 0; }
+.gd-l { display: flex; flex-direction: column; gap: 16px; }
+.gd-r { display: flex; flex-direction: column; gap: 14px; }
+.gd-slide .gp-k { font: 800 clamp(26px, 2.6vw, 38px)/1.1 var(--display); letter-spacing: -.02em; color: var(--accent); }
+.gd-slide .gp-big { font-size: clamp(96px, 11vw, 168px); line-height: .9; }
+.gd-slide .gp-big small { font-size: clamp(26px, 2.6vw, 38px); }
+.gd-slide .gp-t { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.4; }
+.gd-slide .gp-f { margin-top: 0; font-size: clamp(16px, 1.3vw, 18px); }
+.gd-more { align-self: flex-start; margin-top: 6px; font: 600 15px var(--display); color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(242,168,30,.45); padding-bottom: 2px; }
+.gd-more:hover { border-color: var(--accent); }
+/* page 1: the claim */
+.gd-slide--claim { align-content: center; row-gap: clamp(24px, 3vw, 40px); }
+.gd-slide--claim .g-h { grid-column: 1 / -1; text-align: left; font-size: clamp(30px, 3.7vw, 54px); }
+.gd-slide--claim .g-sub { margin: 0; max-width: none; text-align: left; font-size: clamp(18px, 1.55vw, 22px); }
+.gd-cmp { display: flex; flex-direction: column; gap: 18px; padding: clamp(18px, 2vw, 28px); border-radius: 18px; background: rgba(8,11,16,.55); }
+.gd-cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: baseline; }
+.gd-cmp-n { font: 600 clamp(15px, 1.3vw, 18px) var(--display); color: rgba(238,241,245,.85); }
+.gd-cmp-v { font: 800 clamp(26px, 2.6vw, 40px)/1 var(--display); letter-spacing: -.02em; color: #a9c0e0; }
+.gd-cmp-bar { grid-column: 1 / -1; height: 14px; border-radius: 7px; background: rgba(238,241,245,.08); overflow: hidden; }
+.gd-cmp-bar i { display: block; height: 100%; border-radius: 7px; background: #7f9cc4; min-width: 4px; }
+.gd-cmp-row.o .gd-cmp-v { color: var(--accent); }
+.gd-cmp-row.o .gd-cmp-bar i { background: var(--accent); box-shadow: 0 0 24px rgba(242,168,30,.45); }
+.gd-cmp-row.z .gd-cmp-v { color: rgba(238,241,245,.5); }
+.gd-cmp-row.z .gd-cmp-bar i { background: #5b6270; }
+/* scaled-up visuals of the pillars */
+.gd-slide .gp-chips { gap: 12px; margin: 0; }
+.gd-slide .gp-chips span { padding: 16px 18px; border-radius: 16px; font-size: clamp(16px, 1.4vw, 19px); flex-direction: column; gap: 4px; }
+.gd-slide .gp-chips b { font-size: clamp(40px, 4.2vw, 60px); line-height: 1; }
+.gd-slide .gs, .gd-slide .gq { gap: 16px; padding: clamp(18px, 2vw, 26px); border-radius: 18px; }
+.gd-slide .gs-leg { font-size: 15px; gap: 6px 18px; }
+.gd-slide .gs-leg i { width: 13px; height: 13px; }
+.gd-slide .gs-row { grid-template-columns: 64px minmax(0,1fr) 150px; gap: 12px; }
+.gd-slide .gq-row { grid-template-columns: 64px minmax(0,1fr) 92px; gap: 12px; }
+.gd-slide .gs-n, .gd-slide .gq-n { font-size: 19px; }
+.gd-slide .gs-bars, .gd-slide .gq-bars { gap: 5px; }
+.gd-slide .gs-bars i, .gd-slide .gq-bars i { height: 13px; border-radius: 7px; }
+.gd-slide .gs-v { font-size: 17px; } .gd-slide .gs-v b.r { font-size: 22px; }
+.gd-slide .gq-bars small { font-size: 15px; }
+.gd-slide .gq-x { font-size: 36px; }
+/* controls */
+.gd-ctl { display: flex; align-items: stretch; gap: 12px; margin-top: 16px; }
+.gd-nav { flex: 0 0 auto; width: 56px; border-radius: 16px; border: 1px solid rgba(238,241,245,.18); background: rgba(255,255,255,.04); color: var(--snow); font: 400 30px/1 var(--display); cursor: pointer; transition: border-color .2s, background .2s; }
+.gd-nav:hover { border-color: var(--accent); background: rgba(242,168,30,.1); }
+.gd-tabs { flex: 1 1 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gd-tab { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 16px 14px; border-radius: 16px; border: 1px solid rgba(238,241,245,.14); background: rgba(255,255,255,.03); color: rgba(238,241,245,.6); text-align: left; cursor: pointer; font: inherit; transition: border-color .2s, color .2s, background .2s; }
+.gd-tab b { font: 800 clamp(20px, 1.9vw, 26px)/1.05 var(--display); letter-spacing: -.02em; color: inherit; }
+.gd-tab span { font-size: 14px; line-height: 1.3; }
+.gd-tab:hover { color: var(--snow); border-color: rgba(238,241,245,.3); }
+.gd-tab[aria-selected="true"] { color: var(--snow); border-color: rgba(242,168,30,.6); background: rgba(242,168,30,.1); }
+.gd-tab[aria-selected="true"] b { color: var(--accent); }
+.gd-tab::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); }
+.gd-tab.run::after { animation: gd-prog var(--gd-dur, 8s) linear forwards; }
+.g-deck.paused .gd-tab.run::after { animation-play-state: paused; }
+@keyframes gd-prog { from { width: 0; } to { width: 100%; } }
+.gd-nav:focus-visible, .gd-tab:focus-visible, .gd-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .gd-slide { grid-template-columns: 1fr; align-content: start; }
+  .gd-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .g-deck { margin-top: 32px; }
+  .gd-view { border-radius: 20px; }
+  .gd-slide { padding: 26px 18px; gap: 22px; }
+  .gd-slide .gs-row { grid-template-columns: 48px minmax(0,1fr) 112px; gap: 8px; }
+  .gd-slide .gq-row { grid-template-columns: 48px minmax(0,1fr) 64px; gap: 8px; }
+  .gd-slide .gs-n, .gd-slide .gq-n { font-size: 16px; }
+  .gd-slide .gs-v { font-size: 14px; } .gd-slide .gs-v b.r { font-size: 17px; }
+  .gd-slide .gq-x { font-size: 26px; }
+  .gd-slide .gp-chips span { padding: 12px; }
+  .gd-nav { width: 44px; font-size: 24px; }
+  .gd-tabs { gap: 6px; }
+  .gd-tab { padding: 10px 10px 12px; }
+  .gd-tab span { display: none; }
+  .gd-tab b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .gd-track { transition: none; } .gd-tab.run::after { animation: none; } }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Ctext x='5' y='23' font-family='Arial' font-weight='700' font-size='19' fill='%23eef1f5'%3EH%3C/text%3E%3Ctext x='20' y='14' font-family='Arial' font-weight='700' font-size='11' fill='%23f2a81e'%3E2%3C/text%3E%3C/svg%3E">
 </head>
@@ -285,32 +368,26 @@ th, td { padding: 10px 13px; }
       <p class="g-tag">Building Robotic Harness by VLM Harness for Fine-Grained Manipulation</p>
     </header>
 
-    <div class="g-claim">
-      <p class="g-h">Best on <b>all 8</b> fine-grained RoboDojo tasks:<br><b>68.6%</b> vs <s>38.5%</s> for the state of the art.</p>
-      <p class="g-sub"><em>+30.1 points · 1.8×</em> the best leaderboard entry per task, in mean first-attempt success on all 1,343 official episodes. A pure VLA (π0.5) reaches 0.8%; the same VLM without our tools, 0%.</p>
-    </div>
-
-    <div class="g-pillars">
-      <a class="gp" href="#results">
-        <span class="gp-k">Beats SOTA</span>
-        <b class="gp-big">1.8<i>×</i></b>
-        <span class="gp-t">the best leaderboard entry per task, on average — and best on <b>all 8</b> tasks</span>
-        <div class="gp-chips"><span><b>8.2×</b>Egg</span><span><b>7.9×</b>Toolbox</span><span><b>3.0×</b>Key</span><span><b>2.3×</b>hardest five</span></div>
-      </a>
-      <a class="gp" href="#real">
-        <span class="gp-k">Zero-shot</span>
-        <b class="gp-big">0<small>real demos</small></b>
-        <span class="gp-t">Trained only in simulation — real-robot success <b>tracks simulation</b></span>
-        <div class="gs"><div class="gs-leg"><span><i class="s"></i>simulation</span><span><i class="r"></i>real robot, 10 trials</span></div><div class="gs-row"><span class="gs-n">Plug</span><span class="gs-bars"><i class="s" style="width:97.6%"></i><i class="r" style="width:90%"></i></span><span class="gs-v"><b>97.6%</b> → <b class="r">9/10</b></span></div><div class="gs-row"><span class="gs-n">Key</span><span class="gs-bars"><i class="s" style="width:95.2%"></i><i class="r" style="width:90%"></i></span><span class="gs-v"><b>95.2%</b> → <b class="r">9/10</b></span></div><div class="gs-row"><span class="gs-n">Egg</span><span class="gs-bars"><i class="s" style="width:48.9%"></i><i class="r" style="width:50%"></i></span><span class="gs-v"><b>48.9%</b> → <b class="r">5/10</b></span></div></div>
-        <span class="gp-f">π0.5 with 100 real demos per task: 7/30 · Harness²: <b>23/30</b></span>
-      </a>
-      <a class="gp" href="#efficiency">
-        <span class="gp-k">Fast deployment</span>
-        <b class="gp-big">≈10<i>×</i></b>
-        <span class="gp-t">faster than direct VLM control on the real robot — <b>minutes become seconds</b></span>
-        <div class="gq"><div class="gs-leg"><span><i class="o"></i>Harness², measured</span><span><i class="d"></i>direct VLM control, estimated</span></div><div class="gq-row"><span class="gq-n">Plug</span><span class="gq-bars"><i class="o" style="width:3.10%"></i><i class="d" style="width:45.74%"></i><small><b>100 s</b> vs ≈25 min</small></span><span class="gq-x">14.8<i>×</i></span></div><div class="gq-row"><span class="gq-n">Key</span><span class="gq-bars"><i class="o" style="width:4.25%"></i><i class="d" style="width:34.42%"></i><small><b>137 s</b> vs ≈18 min</small></span><span class="gq-x">8.1<i>×</i></span></div><div class="gq-row"><span class="gq-n">Egg</span><span class="gq-bars"><i class="o" style="width:6.79%"></i><i class="d" style="width:100.00%"></i><small><b>219 s</b> vs ≈54 min</small></span><span class="gq-x">14.7<i>×</i></span></div></div>
-        <span class="gp-f">The VLM only decides; skills act at the 25 Hz control rate.</span>
-      </a>
+    <div class="g-deck" id="gdeck" role="region" aria-roledescription="carousel" aria-label="Key results">
+      <div class="gd-view" tabindex="0"><div class="gd-track">
+      <article id="gd-s0" class="gd-slide gd-slide--claim" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <p class="g-h">Best on <b>all 8</b> fine-grained RoboDojo tasks:<br><b>68.6%</b> vs <s>38.5%</s> for the state of the art.</p><div class="gd-l"><p class="g-sub"><em>+30.1 points · 1.8×</em> the best leaderboard entry per task, in mean first-attempt success on all 1,343 official episodes. A pure VLA (π0.5) reaches 0.8%; the same VLM without our tools, 0%.</p><a class="gd-more" href="#results">Full results →</a></div>
+        <div class="gd-r"><div class="gd-cmp" role="img" aria-label="Mean first-attempt success on all 1,343 official episodes: Harness² 68.6%, best leaderboard entry per task 38.5%, π0.5 0.8%, same VLM without our tools 0%"><div class="gd-cmp-row o"><span class="gd-cmp-n">Harness² (ours)</span><b class="gd-cmp-v">68.6%</b><span class="gd-cmp-bar"><i style="width:68.6%"></i></span></div><div class="gd-cmp-row"><span class="gd-cmp-n">Best leaderboard entry per task</span><b class="gd-cmp-v">38.5%</b><span class="gd-cmp-bar"><i style="width:38.5%"></i></span></div><div class="gd-cmp-row z"><span class="gd-cmp-n">Pure VLA (π0.5)</span><b class="gd-cmp-v">0.8%</b><span class="gd-cmp-bar"><i style="width:0.8%"></i></span></div><div class="gd-cmp-row z"><span class="gd-cmp-n">Same VLM without our tools</span><b class="gd-cmp-v">0%</b><span class="gd-cmp-bar"><i style="width:0%;min-width:0"></i></span></div></div></div>
+      </article>
+      <article id="gd-s1" class="gd-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="gd-l"><span class="gp-k">Beats SOTA</span><b class="gp-big">1.8<i>×</i></b><span class="gp-t">the best leaderboard entry per task, on average — and best on <b>all 8</b> tasks</span><a class="gd-more" href="#results">Per-task results →</a></div>
+        <div class="gd-r"><div class="gp-chips"><span><b>8.2×</b>Egg</span><span><b>7.9×</b>Toolbox</span><span><b>3.0×</b>Key</span><span><b>2.3×</b>hardest five</span></div></div>
+      </article>
+      <article id="gd-s2" class="gd-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="gd-l"><span class="gp-k">Zero-shot</span><b class="gp-big">0<small>real demos</small></b><span class="gp-t">Trained only in simulation — real-robot success <b>tracks simulation</b></span><span class="gp-f">π0.5 with 100 real demos per task: 7/30 · Harness²: <b>23/30</b></span><a class="gd-more" href="#real">All 60 real-robot trials →</a></div>
+        <div class="gd-r"><div class="gs"><div class="gs-leg"><span><i class="s"></i>simulation</span><span><i class="r"></i>real robot, 10 trials</span></div><div class="gs-row"><span class="gs-n">Plug</span><span class="gs-bars"><i class="s" style="width:97.6%"></i><i class="r" style="width:90%"></i></span><span class="gs-v"><b>97.6%</b> → <b class="r">9/10</b></span></div><div class="gs-row"><span class="gs-n">Key</span><span class="gs-bars"><i class="s" style="width:95.2%"></i><i class="r" style="width:90%"></i></span><span class="gs-v"><b>95.2%</b> → <b class="r">9/10</b></span></div><div class="gs-row"><span class="gs-n">Egg</span><span class="gs-bars"><i class="s" style="width:48.9%"></i><i class="r" style="width:50%"></i></span><span class="gs-v"><b>48.9%</b> → <b class="r">5/10</b></span></div></div></div>
+      </article>
+      <article id="gd-s3" class="gd-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="gd-l"><span class="gp-k">Fast deployment</span><b class="gp-big">≈10<i>×</i></b><span class="gp-t">faster than direct VLM control on the real robot — <b>minutes become seconds</b></span><span class="gp-f">The VLM only decides; skills act at the 25 Hz control rate.</span><a class="gd-more" href="#efficiency">Deployment speed →</a></div>
+        <div class="gd-r"><div class="gq"><div class="gs-leg"><span><i class="o"></i>Harness², measured</span><span><i class="d"></i>direct VLM control, estimated</span></div><div class="gq-row"><span class="gq-n">Plug</span><span class="gq-bars"><i class="o" style="width:3.10%"></i><i class="d" style="width:45.74%"></i><small><b>100 s</b> vs ≈25 min</small></span><span class="gq-x">14.8<i>×</i></span></div><div class="gq-row"><span class="gq-n">Key</span><span class="gq-bars"><i class="o" style="width:4.25%"></i><i class="d" style="width:34.42%"></i><small><b>137 s</b> vs ≈18 min</small></span><span class="gq-x">8.1<i>×</i></span></div><div class="gq-row"><span class="gq-n">Egg</span><span class="gq-bars"><i class="o" style="width:6.79%"></i><i class="d" style="width:100.00%"></i><small><b>219 s</b> vs ≈54 min</small></span><span class="gq-x">14.7<i>×</i></span></div></div></div>
+      </article>
+      </div></div>
+      <div class="gd-ctl"><button class="gd-nav gd-prev" type="button" aria-label="Previous page">‹</button><div class="gd-tabs" role="tablist" aria-label="Pages"><button class="gd-tab" type="button" role="tab" aria-selected="false" aria-controls="gd-s0"><b>68.6%</b><span>vs 38.5% for the state of the art</span></button><button class="gd-tab" type="button" role="tab" aria-selected="false" aria-controls="gd-s1"><b>1.8×</b><span>the best entry per task</span></button><button class="gd-tab" type="button" role="tab" aria-selected="false" aria-controls="gd-s2"><b>0 real demos</b><span>zero-shot on the real robot</span></button><button class="gd-tab" type="button" role="tab" aria-selected="false" aria-controls="gd-s3"><b>≈10×</b><span>faster deployment</span></button></div><button class="gd-nav gd-next" type="button" aria-label="Next page">›</button></div>
     </div>
 
     <div class="g-block">
@@ -1015,6 +1092,61 @@ th, td { padding: 10px 13px; }
   });
   show("plug");
   new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) video.play().catch(() => {}); else video.pause(); }), { rootMargin: "100px 0px" }).observe(vbox);
+})();
+</script>
+<script>
+/* cover deck: large pages, autoplay with progress, arrows, tabs, keys, swipe */
+(() => {
+  const deck = document.getElementById("gdeck"); if (!deck) return;
+  const track = deck.querySelector(".gd-track"), view = deck.querySelector(".gd-view");
+  const slides = [...deck.querySelectorAll(".gd-slide")], tabs = [...deck.querySelectorAll(".gd-tab")];
+  const N = slides.length, DUR = 8000, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  deck.style.setProperty("--gd-dur", DUR + "ms");
+  let i = 0, timer = null, left = DUR, t0 = 0, hover = false, seen = true, dragX = null, dx = 0;
+  const show = (k) => {
+    i = (k + N) % N;
+    track.style.transform = `translateX(${-100 * i}%)`;
+    slides.forEach((sl, j) => { const on = j === i; sl.setAttribute("aria-hidden", on ? "false" : "true"); sl.inert = !on; });
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i ? "true" : "false"); t.tabIndex = j === i ? 0 : -1; t.classList.remove("run"); });
+    left = DUR; schedule();
+  };
+  const stop = () => { if (timer) { clearTimeout(timer); timer = null; left -= performance.now() - t0; } };
+  const schedule = () => {
+    if (timer) { clearTimeout(timer); timer = null; }
+    const tab = tabs[i];
+    const run = !still && seen && !document.hidden;
+    if (!run) { deck.classList.add("paused"); return; }
+    if (!tab.classList.contains("run")) { void tab.offsetWidth; tab.classList.add("run"); }
+    if (hover) { deck.classList.add("paused"); return; }
+    deck.classList.remove("paused"); t0 = performance.now();
+    timer = setTimeout(() => show(i + 1), Math.max(left, 0));
+  };
+  const pause = () => { hover = true; stop(); deck.classList.add("paused"); };
+  const resume = () => { hover = false; schedule(); };
+  deck.querySelector(".gd-prev").addEventListener("click", () => show(i - 1));
+  deck.querySelector(".gd-next").addEventListener("click", () => show(i + 1));
+  tabs.forEach((t, j) => t.addEventListener("click", () => show(j)));
+  deck.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { show(i + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { show(i - 1); e.preventDefault(); }
+    if (e.target.classList.contains("gd-tab") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) tabs[i].focus();
+  });
+  deck.addEventListener("mouseenter", pause); deck.addEventListener("mouseleave", resume);
+  deck.addEventListener("focusin", pause); deck.addEventListener("focusout", (e) => { if (!deck.contains(e.relatedTarget)) resume(); });
+  /* swipe / drag */
+  view.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; if (e.target.closest("a")) return; dragX = e.clientX; dx = 0; });
+  view.addEventListener("pointermove", (e) => {
+    if (dragX === null) return; dx = e.clientX - dragX;
+    if (Math.abs(dx) > 8) { track.classList.add("drag"); track.style.transform = `translateX(calc(${-100 * i}% + ${dx}px))`; }
+  });
+  const end = () => {
+    if (dragX === null) return; dragX = null; track.classList.remove("drag");
+    if (Math.abs(dx) > Math.min(80, view.clientWidth * 0.12)) show(i + (dx < 0 ? 1 : -1)); else show(i);
+  };
+  view.addEventListener("pointerup", end); view.addEventListener("pointercancel", end); view.addEventListener("pointerleave", end);
+  new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) schedule(); else { stop(); deck.classList.add("paused"); } }, { threshold: 0.3 }).observe(deck);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { stop(); deck.classList.add("paused"); } else schedule(); });
+  show(0);
 })();
 </script>
 </body>
