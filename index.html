@@ -64,6 +64,23 @@ th, td { padding: 10px 13px; }
 .flow .fd { font-size: 15.5px; }
 .prose.small, .small { font-size: 17px; }
 
+/* ---- authors ---- */
+.authors { margin: 22px auto 0; max-width: 860px; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 18px; font-size: 16.5px; font-weight: 500; color: var(--snow); }
+.authors sup { color: rgba(238,241,245,.55); margin-left: 1px; }
+.affils { margin: 10px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; color: rgba(238,241,245,.62); font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.author-notes { margin: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; color: rgba(238,241,245,.48); font-size: 14px; }
+.author-notes .sep { color: rgba(238,241,245,.3); }
+.author-notes sup { color: rgba(238,241,245,.48); margin-right: 1px; }
+
+/* ---- citation ---- */
+.bib { padding: 90px 0 80px; }
+.bib-card { position: relative; margin-top: 24px; border-radius: var(--r); background: var(--card); border: 1px solid var(--rule); overflow: hidden; }
+.bib-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); }
+.bib-card pre { margin: 0; padding: 26px 28px; overflow-x: auto; font: 400 14px/1.7 var(--mono); color: var(--ink-2); }
+.bib-copy { position: absolute; top: 14px; right: 14px; border: 1px solid var(--rule); background: var(--card); color: var(--ink-3); border-radius: 8px; padding: 6px 14px; font: 500 13.5px/1 var(--body); cursor: pointer; transition: border-color .2s, color .2s; }
+.bib-copy:hover { border-color: var(--accent); color: var(--ink); }
+@media (max-width: 580px) { .authors { font-size: 15px; gap: 4px 14px; } .bib-card pre { font-size: 12px; padding: 20px 16px; } }
+
 /* ---- first screen: results at a glance ---- */
 .glance { position: relative; background: var(--night); color: var(--snow); overflow: hidden; }
 .g-bg { position: absolute; inset: 0 0 auto 0; height: 100vh; z-index: 0; }
@@ -439,6 +456,21 @@ th, td { padding: 10px 13px; }
         <div class="h-pill"><span class="dot"></span>Project page</div>
         <h1 class="wordmark" aria-label="Harness squared">Harness<b>2</b></h1>
         <p class="tagline">Building Robotic Harness by VLM Harness for Fine-Grained Manipulation</p>
+        <p class="authors">
+          <span>Zekai Li<sup>*</sup></span>
+          <span>Jiayi Yu<sup>*</sup></span>
+          <span>Jinlu Zhang<sup>*</sup></span>
+          <span>Leyao Wei<sup>*</sup></span>
+          <span>Xinze Liu<sup>*</sup></span>
+          <span>Zekun Qi</span>
+          <span>Yuxuan Wan</span>
+          <span>Luyang Niu</span>
+          <span>He Wang<sup>&dagger;</sup></span>
+          <span>Yizhou Wang<sup>&dagger;</sup></span>
+          <span>Li Yi<sup>&dagger;</sup></span>
+        </p>
+        <p class="affils"><span>Galbot</span></p>
+        <p class="author-notes"><span><sup>*</sup>Equal contribution</span><span class="sep">&middot;</span><span><sup>&dagger;</sup>Corresponding authors</span></p>
         <div class="btns">
           <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Film</a>
           <a class="btn" href="#results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Benchmark</a>
@@ -1071,6 +1103,25 @@ th, td { padding: 10px 13px; }
   </div>
 </section>
 
+<section class="bib band light" id="bibtex">
+  <div class="wrap">
+    <div class="kicker">Citation</div>
+    <h2>BibTeX</h2>
+    <div class="bib-card">
+      <button class="bib-copy" id="bibCopy">Copy</button>
+<pre id="bibText">@article{li2026harness2,
+  title   = {Harness²: Building Robotic Harness by VLM Harness
+             for Fine-Grained Manipulation},
+  author  = {Li, Zekai and Yu, Jiayi and Zhang, Jinlu and
+             Wei, Leyao and Liu, Xinze and Qi, Zekun and
+             Wan, Yuxuan and Niu, Luyang and Wang, He and
+             Wang, Yizhou and Yi, Li},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
 <footer class="footer"><span class="brand">Harness<sup>2</sup></span><span>Harness² project page · self-contained, no network requests.</span></footer>
 
 <script src="webpage/assets/js/data.js"></script>
@@ -1172,6 +1223,15 @@ th, td { padding: 10px 13px; }
   show("plug");
   new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) video.play().catch(() => {}); else video.pause(); }), { rootMargin: "100px 0px" }).observe(vbox);
 })();
+
+/* BibTeX copy */
+document.getElementById("bibCopy")?.addEventListener("click", function () {
+  const text = document.getElementById("bibText").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    this.textContent = "Copied!";
+    setTimeout(() => { this.textContent = "Copy"; }, 2000);
+  });
+});
 </script>
 </body>
 </html>
